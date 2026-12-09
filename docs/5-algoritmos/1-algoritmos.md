@@ -5,6 +5,8 @@ sidebar_label: "📄 Algoritmos"
 slug: /algoritmos
 ---
 
+## **Análisis y diseño de algoritmos**
+
 ### ¿Qué es un algoritmo?
 
 Un **algoritmo** es una **receta detallada o secuencia de instrucciones** que describe cómo resolver un problema específico o realizar una tarea computacional mediante la programación. 
@@ -113,10 +115,10 @@ FIN ALGORITMO
 
 Supongamos que se busca el número **`8`** en la lista **``**:
 
-1. **Inicialización:** Se obtiene la longitud de la colección (\\(N = 4\\)).
-2. **Iteración \\(i = 0\\):** Se compara `lista` (`15`) con `8`. Como no coinciden, la iteración avanza.
-3. **Iteración \\(i = 1\\):** Se compara `lista` (`42`) con `8`. Tampoco coinciden.
-4. **Iteración \\(i = 2\\):** Se compara `lista` (`8`) con `8`. La condición se cumple y el algoritmo retorna la posición **`2`**.
+1. **Inicialización:** Se obtiene la longitud de la colección ($N = 4$).
+2. **Iteración $i = 0$:** Se compara `lista` (`15`) con `8`. Como no coinciden, la iteración avanza.
+3. **Iteración $i = 1$:** Se compara `lista` (`42`) con `8`. Tampoco coinciden.
+4. **Iteración $i = 2$:** Se compara `lista` (`8`) con `8`. La condición se cumple y el algoritmo retorna la posición **`2`**.
 
 Si se buscara un valor que no se encuentra en la lista (por ejemplo, `99`), el bucle evaluaría todos los elementos de la secuencia y retornaría **`-1`** al finalizar el recorrido.
 
@@ -124,7 +126,7 @@ Si se buscara un valor que no se encuentra en la lista (por ejemplo, `99`), el b
 
 #### Propiedades Clave
 
-* **Complejidad \\(O(n)\\):** En el peor caso (cuando el elemento se halla en el último extremo o no está en la colección), se requiere efectuar \\(n\\) comparaciones relativas a la cantidad total de datos.
+* **Complejidad $O(n)$:** En el peor caso (cuando el elemento se halla en el último extremo o no está en la colección), se requiere efectuar $n$ comparaciones relativas a la cantidad total de datos.
 * **Flexibilidad:** Funciona sobre secuencias no ordenadas, a diferencia de algoritmos más eficientes como la búsqueda binaria que exigen un orden previo.
 
 #### Traducción en Python
@@ -235,12 +237,12 @@ Imagina que buscas un número dentro de una lista de **1,000,000 de elementos**:
 * **Búsqueda Lineal (O(n)):**
   * **Peor caso:** Recorre los **1,000,000 de elementos** uno a uno antes de darse cuenta de que el valor está al final o no existe.
 * **Búsqueda Binaria (O(log n)):**
-  * **Peor caso:** Requiere como máximo **20 comparaciones**, ya que \\(2^{20} = 1,048,576\\). En cada paso reduce el problema a la mitad (\\(1,000,000 \to 500,000 \to 250,000 \dots \to 1\\)).
+  * **Peor caso:** Requiere como máximo **20 comparaciones**, ya que $2^{20} = 1,048,576$. En cada paso reduce el problema a la mitad ($1,000,000 \to 500,000 \to 250,000 \dots \to 1$).
 
-| Algoritmo | Requisito | Complejidad Temporal | Comparaciones para \\(N = 1,000,000\\) |
+| Algoritmo | Requisito | Complejidad Temporal | Comparaciones para $N = 1,000,000$ |
 | :--- | :--- | :--- | :--- |
-| **Búsqueda Lineal** | Ninguno (ordenada o desordenada) | \\(O(n)\\) | Hasta 1,000,000 |
-| **Búsqueda Binaria** | **Lista ordenada** | \\(O(\log n)\\) | **Máximo 20** |
+| **Búsqueda Lineal** | Ninguno (ordenada o desordenada) | $O(n)$ | Hasta 1,000,000 |
+| **Búsqueda Binaria** | **Lista ordenada** | $O(\log n)$ | **Máximo 20** |
 
 ---
 ## 📝 **Test:** Algoritmos
