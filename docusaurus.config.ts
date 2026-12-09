@@ -35,13 +35,13 @@ const config: Config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  // Set the production url of your site here
-  url: 'https://patricioaraneda.cl',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/informatica',
-
-
+  // GitHub pages deployment config.
+  url: 'https://paranedagarcia.github.io',
+  organizationName: 'paranedagarcia', // Usually your GitHub org/user name.
+  projectName: 'informatica', // Usually your repo name.
+  deploymentBranch: 'gh-pages',
+  baseUrl: '/informatica/',
+  trailingSlash: false,
   onBrokenLinks: 'throw',
 
   i18n: {
