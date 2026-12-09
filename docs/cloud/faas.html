@@ -1,0 +1,636 @@
+<!doctype html><html lang=es dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ingenieria-sistemas/cloud/serverless" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>📄 FaaS | Informatica</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true name=twitter:image content=https://paranedagarcia.github.io/informatica/img/it-manual.jpg /><meta data-rh=true property=og:url content=https://paranedagarcia.github.io/informatica/docs/cloud/faas /><meta data-rh=true property=og:locale content=es /><meta data-rh=true name=docusaurus_locale content=es /><meta data-rh=true name=docsearch:language content=es /><meta data-rh=true name=keywords content="ingeniería informática, manual, análisis de datos, consultas sql, bases de datos, extracción de datos, transformación de datos, ejercicios sql"/><meta data-rh=true name=author content="Patricio Araneda"/><meta data-rh=true property=og:type content=website /><meta data-rh=true property=og:image content=https://patricioaraneda.cl/informatica/img/it-manual.jpg /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="📄 FaaS | Informatica"/><meta data-rh=true name=description content="Serverless como servicio"/><meta data-rh=true property=og:description content="Serverless como servicio"/><link data-rh=true rel=icon href=/informatica/img/favicon.ico /><link data-rh=true rel=canonical href=https://paranedagarcia.github.io/informatica/docs/cloud/faas /><link data-rh=true rel=alternate href=https://paranedagarcia.github.io/informatica/docs/cloud/faas hreflang=es /><link data-rh=true rel=alternate href=https://paranedagarcia.github.io/informatica/docs/cloud/faas hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paranedagarcia.github.io/informatica/docs/ingenieria-sistemas","name":"📁 Ingeniería de Sistemas","position":1},{"@type":"ListItem","item":"https://paranedagarcia.github.io/informatica/docs/cloud","name":"📁 Cloud computing","position":2},{"@type":"ListItem","item":"https://paranedagarcia.github.io/informatica/docs/cloud/faas","name":"📄 FaaS","position":3}]}</script><link rel=preconnect href=https://www.google-analytics.com><link rel=preconnect href=https://www.googletagmanager.com><script async src="https://www.googletagmanager.com/gtag/js?id=G-3V2QKLCVQR"></script><script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-3V2QKLCVQR",{anonymize_ip:!0})</script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css type=text/css integrity=sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM crossorigin=anonymous><script src=https://patricioaraneda.cl/public/css/docusaurus/footer_links.ts async type=module></script><link rel=stylesheet href=/informatica/assets/css/styles.c8cfdfdc.css /><script src=/informatica/assets/js/runtime~main.38cefb2e.js defer></script><script src=/informatica/assets/js/main.f7b44f69.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-401")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/informatica/img/ODC-isotipo.svg /><div role=region aria-label="Saltar al contenido principal"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>Saltar al contenido principal</a></div><nav aria-label=Principal class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="Alternar barra lateral" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/informatica/><div class=navbar__logo><img src=/informatica/img/ODC-isotipo.svg alt=Informatica class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/informatica/img/ODC-isotipo.svg alt=Informatica class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Informatica</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/informatica/docs/intro>Manual</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://github.com/paranedagarcia/informatica target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="modo del sistema" aria-label="Cambiar entre modo oscuro y claro (actualmente modo del sistema)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="Volver al principio" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="Barra lateral de Documentos" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/informatica/docs/intro><span class=linkLabel_WmDU>📄 Presentación</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href=/informatica/docs/ingenieria-sistemas><span class=categoryLinkLabel_W154>📁 Ingeniería de Sistemas</span></a><button aria-label="Colapsar categoría '📁 Ingeniería de Sistemas' de la barra lateral" aria-expanded=true type=button class="clean-btn menu__caret"></button></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/ingenieria-sistemas/sistemas-intro><span class=linkLabel_WmDU>📄 Introducción</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex=0 href=/informatica/docs/ae><span class=categoryLinkLabel_W154>📁 Arq. empresarial (AE)</span></a><button aria-label="Ampliar la categoría '📁 Arq. empresarial (AE)' de la barra lateral" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/ingenieria-sistemas/ae-fallos><span class=linkLabel_WmDU>📄 Fallos de proyectos</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/ingenieria-sistemas/ae-bloques><span class=linkLabel_WmDU>📄 Diagrama de bloques</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/ingenieria-sistemas/bpm><span class=linkLabel_WmDU>📄 BPM</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/ingenieria-sistemas/procesos><span class=linkLabel_WmDU>📄 Diagrama de procesos</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex=0 href=/informatica/docs/arquitectura><span class=categoryLinkLabel_W154>📁 Arquitectura y sistemas</span></a><button aria-label="Ampliar la categoría '📁 Arquitectura y sistemas' de la barra lateral" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/ingenieria-sistemas/arquitectura-software><span class=linkLabel_WmDU>📄 Arquitectura de software</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex=0 href=/informatica/docs/integracion><span class=categoryLinkLabel_W154>📁 Integración</span></a><button aria-label="Ampliar la categoría '📁 Integración' de la barra lateral" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex=0 href=/informatica/docs/cloud><span class=categoryLinkLabel_W154>📁 Cloud computing</span></a><button aria-label="Colapsar categoría '📁 Cloud computing' de la barra lateral" aria-expanded=true type=button class="clean-btn menu__caret"></button></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/cloud/intro><span class=linkLabel_WmDU>📄 Introducción</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/cloud/iaas><span class=linkLabel_WmDU>📄 IaaS</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/cloud/paas><span class=linkLabel_WmDU>📄 PaaS</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class=menu__link tabindex=0 href=/informatica/docs/cloud/saas><span class=linkLabel_WmDU>📄 SaaS</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/informatica/docs/cloud/faas><span class=linkLabel_WmDU>📄 FaaS</span></a></ul></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" href=/informatica/docs/modelamiento><span class=categoryLinkLabel_W154>📁 Modelamiento</span></a><button aria-label="Ampliar la categoría '📁 Modelamiento' de la barra lateral" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" href=/informatica/docs/programacion><span class=categoryLinkLabel_W154>📁 Programación</span></a><button aria-label="Ampliar la categoría '📁 Programación' de la barra lateral" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/informatica/docs/referencias><span class=linkLabel_WmDU>📚 Referencias</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/informatica/docs/autor><span class=linkLabel_WmDU>🎓 Autor</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Rastro de navegación"><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Página de Inicio" class=breadcrumbs__link href=/informatica/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/informatica/docs/ingenieria-sistemas><span>📁 Ingeniería de Sistemas</span></a><li class=breadcrumbs__item><a class=breadcrumbs__link href=/informatica/docs/cloud><span>📁 Cloud computing</span></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>📄 FaaS</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">En esta página</button></div><div class="theme-doc-markdown markdown"><header><h1>📄 FaaS</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=serverless-como-servicio><strong>Serverless como servicio</strong><a href=#serverless-como-servicio class=hash-link aria-label="Enlace directo al serverless-como-servicio" title="Enlace directo al serverless-como-servicio" translate=no>​</a></h2>
+<p><img decoding=async loading=lazy src=/informatica/assets/images/faas-info-90a3f8b126c343628ae5086a4ec151c0.jpg width=1920 height=857 class=img_ev3q /></p>
+<p><strong>Serverless</strong> (computación sin servidor) es un modelo de ejecución en la nube donde el proveedor de servicios en la nube gestiona, aprovisiona y escala dinámicamente toda la infraestructura necesaria para ejecutar el código o los flujos de trabajo de una aplicación.</p>
+<p>El término es, en realidad, un nombre engañoso (<em>misnomer</em>): <strong>no significa que no existan servidores</strong>, sino que los servidores físicos, las máquinas virtuales, los sistemas operativos, las actualizaciones y el mantenimiento quedan <strong>completamente abstraídos</strong> de la responsabilidad y el control del desarrollador. En comparación con <strong>IaaS</strong> (que abstrae el hardware) y <strong>PaaS</strong> (que abstrae el cómputo), Serverless abstrae incluso la administración del entorno de ejecución y la infraestructura, permitiendo a los equipos de desarrollo centrarse al 100% en la lógica de negocio y en la entrega rápida de valor.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=características-principales>Características principales<a href=#características-principales class=hash-link aria-label="Enlace directo al Características principales" title="Enlace directo al Características principales" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p><strong>Cero administración de servidores (<em>No Server Management</em>):</strong></p>
+<ul>
+<li class="">El desarrollador únicamente escribe su código o diseña sus flujos y los sube a la plataforma.</li>
+<li class="">El proveedor de la nube asume las tareas operativas de aprovisionamiento de capacidad, aplicación de parches de seguridad, balanceo de carga, monitoreo de salud y reemplazo de hardware defectuoso.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Escalabilidad automática y <em>Scale to Zero</em>:</strong></p>
+<ul>
+<li class="">La infraestructura escala de forma horizontal de manera autónoma en cuestión de segundos para responder con precisión al volumen entrante de peticiones o tareas.</li>
+<li class="">Cuando no hay tráfico o la ejecución de una tarea termina, el proveedor desasigna los recursos computacionales y <strong>escala a cero</strong> (<em>scale to zero</em>), de modo que no queda ninguna instancia ociosa gastando recursos.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Modelo estricto de pago por consumo (<em>Pay-per-Use</em>):</strong></p>
+</li>
+</ol>
+<center><figure><p><img decoding=async loading=lazy src=/informatica/assets/images/faas-pico-afe365ac65ec5d2c148f48c77ed68834.jpg width=1376 height=516 class=img_ev3q />
+<figcaption>Si nadie usa tu aplicación, el costo se detiene y la memoria se libera automáticamente. Sin embargo, lo contrario también ocurre, aumenta el costo a mayor demanda.</figcaption><p></figure></center>
+<ul>
+<li class="">A diferencia de los servidores tradicionales o instancias virtuales que cobran por hora de disponibilidad sin importar si están ocupados, en serverless <strong>se paga exclusivamente por los recursos consumidos durante la ejecución</strong> (medidos en milisegundos o segundos de tiempo de ejecución y memoria asignada) y por el número de invocaciones o eventos.</li>
+<li class=""><strong>No existe costo por capacidad ociosa</strong> (<em>idle capacity</em>).</li>
+</ul>
+<ol start=4>
+<li class=""><strong>Arquitectura basada en eventos (<em>Event-Driven Architecture</em>):</strong></li>
+</ol>
+<center><figure><p><img decoding=async loading=lazy src=/informatica/assets/images/faas-event-4680eb5f03cd7fd8f5a949af792e143c.jpg width=1376 height=322 class=img_ev3q />
+<figcaption>Reacción en cadena en respuesta a eventos.</figcaption><p></figure></center>
+<ul>
+<li class="">El cómputo y los procesos serverless son reactivos: se ejecutan en respuesta a disparadores (<em>triggers</em>) o eventos externos.</li>
+<li class="">Ejemplos típicos de eventos incluyen: una petición HTTP entrante a través de un API Gateway, la subida o modificación de un archivo en almacenamiento de objetos (como Amazon S3 o Blob Storage), la inserción de un registro en una base de datos, un mensaje depositado en una cola o un cronómetro programado.</li>
+</ul>
+<ol start=5>
+<li class="">
+<p><strong>Naturaleza efímera y sin estado (<em>Stateless</em>):</strong></p>
+<ul>
+<li class="">Las unidades de ejecución serverless son típicamente efímeras y no retienen el estado de la sesión entre una invocación y otra.</li>
+<li class="">Cualquier persistencia de datos o estado debe delegarse a servicios externos gestionados, como bases de datos o almacenamiento de objetos.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Alta disponibilidad y tolerancia a fallos incorporada:</strong></p>
+<ul>
+<li class="">Los servicios serverless distribuyen automáticamente la ejecución y replican los datos a través de múltiples <strong>Zonas de Disponibilidad (AZs)</strong> dentro de una región de nube, eliminando puntos únicos de falla sin que el usuario deba diseñar clústeres redundantes manualmente.</li>
+</ul>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=componentes>Componentes<a href=#componentes class=hash-link aria-label="Enlace directo al Componentes" title="Enlace directo al Componentes" translate=no>​</a></h3>
+<p>Aunque a menudo se equipara serverless únicamente con funciones, la tecnología abarca una suite completa de servicios gestionados (cada uno de estos componentes incurre en costos adicionales):</p>
+<ul>
+<li class="">
+<p><strong>FaaS (<em>Function as a Service</em>):</strong> Servicios de cómputo donde se ejecutan bloques de código aislados (como <strong>AWS Lambda</strong>, <strong>Azure Functions</strong> o <strong>Google Cloud Functions</strong>) que atienden eventos puntuales con soporte para múltiples lenguajes de programación (Python, Node.js, C#, Java, Go, etc.).</p>
+</li>
+<li class="">
+<p><strong>Bases de datos serverless:</strong> Motores de base de datos que ajustan su capacidad y pausado automáticamente según la carga, como <strong>Amazon DynamoDB</strong>, <strong>Amazon Aurora Serverless</strong>, <strong>Azure Cosmos DB</strong> o <strong>Cloud Firestore</strong>.</p>
+</li>
+<li class="">
+<p><strong>Contenedores serverless:</strong> Soluciones que ejecutan aplicaciones empaquetadas en contenedores Docker sin necesidad de administrar clústeres ni servidores anfitriones, tales como <strong>AWS Fargate</strong>, <strong>Google Cloud Run</strong> y <strong>Azure Container Apps</strong>.</p>
+</li>
+<li class="">
+<p><strong>Enrutadores de APIs y mensajería:</strong> Componentes como <strong>Amazon API Gateway</strong>, <strong>EventBridge</strong>, <strong>Amazon SQS</strong> o <strong>Azure Event Grid</strong>, que actúan desacoplando sistemas mediante enrutamiento HTTP, colas y buses de eventos.</p>
+</li>
+<li class="">
+<p><strong>Orquestación de flujos de trabajo:</strong> Herramientas visuales y declarativas para coordinar secuencias de tareas, reintentos y estados entre servicios, tales como <strong>AWS Step Functions</strong> o <strong>Azure Logic Apps</strong>.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=límites-y-aspectos-a-considerar>Límites y Aspectos a Considerar<a href=#límites-y-aspectos-a-considerar class=hash-link aria-label="Enlace directo al Límites y Aspectos a Considerar" title="Enlace directo al Límites y Aspectos a Considerar" translate=no>​</a></h3>
+<ul>
+<li class="">
+<p><strong>Arranque en frío (<em>Cold Start</em>):</strong> Cuando una función se invoca por primera vez tras un período de inactividad, el proveedor debe instanciar el entorno de ejecución, lo que puede introducir una latencia inicial de inicialización.</p>
+</li>
+<li class="">
+<p><strong>Límites de tiempo de ejecución (<em>Timeouts</em>):</strong> Las funciones serverless no están diseñadas para tareas infinitas; por ejemplo, las funciones de AWS Lambda tienen un límite máximo de ejecución de 15 minutos.</p>
+</li>
+<li class="">
+<p><strong>No apto para todas las cargas de trabajo:</strong> Procesos de cálculo numérico intensivo continuo (HPC) o trabajos batch monolíticos de muy larga duración suelen ser más eficientes en arquitecturas de instancias dedicadas o clústeres optimizados.</p>
+</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=gestión-de-seguridad><strong>Gestión de seguridad</strong><a href=#gestión-de-seguridad class=hash-link aria-label="Enlace directo al gestión-de-seguridad" title="Enlace directo al gestión-de-seguridad" translate=no>​</a></h2>
+<p>En las arquitecturas <strong>Serverless</strong>, la gestión de la seguridad cambia el enfoque respecto a la infraestructura tradicional: al no existir servidores ni sistemas operativos que parchear o administrar directamente, la protección se traslada al código, la identidad, las configuraciones de los servicios gestionados y el flujo de eventos.</p>
+<p>A continuación, se detallan los pilares fundamentales para gestionar la seguridad en este modelo:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelo-de-responsabilidad-compartida>Modelo de Responsabilidad Compartida<a href=#modelo-de-responsabilidad-compartida class=hash-link aria-label="Enlace directo al Modelo de Responsabilidad Compartida" title="Enlace directo al Modelo de Responsabilidad Compartida" translate=no>​</a></h4>
+<p>La seguridad en entornos serverless opera bajo una división estricta de tareas:</p>
+<ul>
+<li class="">
+<p><strong>Responsabilidad del proveedor cloud (Seguridad <em>de</em> la nube):</strong> El proveedor (como AWS) se encarga de proteger la infraestructura física, aislar el entorno de ejecución, mantener el hardware, las zonas de disponibilidad y aplicar parches de seguridad al software del runtime y sistema operativo subyacente.</p>
+</li>
+<li class="">
+<p><strong>Responsabilidad del desarrollador (Seguridad <em>en</em> la nube):</strong> El usuario es responsable de la lógica del código, las bibliotecas y dependencias de terceros, la configuración de los recursos cloud, la gestión de identidades y accesos (IAM) y la protección de los datos.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelo-zero-trust>Modelo Zero Trust<a href=#modelo-zero-trust class=hash-link aria-label="Enlace directo al Modelo Zero Trust" title="Enlace directo al Modelo Zero Trust" translate=no>​</a></h4>
+<p>En lugar de depender de un perímetro defensivo perimetral tradicional ("castillo y foso"), serverless se adapta de forma natural a una arquitectura <strong>Zero Trust</strong>:</p>
+<ul>
+<li class="">
+<p><strong>Roles de ejecución por función (<em>Execution Roles</em>):</strong> Cada función serverless (por ejemplo, AWS Lambda) debe contar con su propio rol de ejecución independiente con los permisos mínimos necesarios (<em>Principle of Least Privilege</em>) para ejecutar su tarea específica. Por ejemplo, una función que únicamente consulta el estado de una orden debe tener acceso exclusivo de lectura (<code>dynamodb:Query</code>) y no permisos totales sobre la base de datos.</p>
+</li>
+<li class="">
+<p><strong>Credenciales temporales en lugar de claves estáticas:</strong> No se deben incrustar claves de acceso ni contraseñas en el código o en variables de configuración; el servicio de cómputo utiliza tokens de seguridad efímeros (a través de STS) que rotan automáticamente y expiran en poco tiempo.</p>
+</li>
+<li class="">
+<p><strong>Evitar comodines (<code>*</code>) y políticas genéricas:</strong> Se deben especificar los nombres exactos de recursos (ARN) y las acciones permitidas, evitando el uso de comodines y reemplazando las políticas administradas genéricas por políticas personalizadas ajustadas al caso de uso.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=protección-y-control-de-acceso-en-el-perímetro-de-las-apis>Protección y Control de Acceso en el Perímetro de las APIs<a href=#protección-y-control-de-acceso-en-el-perímetro-de-las-apis class=hash-link aria-label="Enlace directo al Protección y Control de Acceso en el Perímetro de las APIs" title="Enlace directo al Protección y Control de Acceso en el Perímetro de las APIs" translate=no>​</a></h4>
+<p>La puerta de entrada a la mayoría de las arquitecturas serverless suele ser un API Gateway:</p>
+<ul>
+<li class="">
+<p><strong>Autenticación y Autorización:</strong></p>
+<ul>
+<li class=""><strong>Integración con Identity Providers (IdP):</strong> Uso de servicios como Amazon Cognito para gestionar grupos de usuarios (<em>user pools</em>) y autenticación federada con tokens JWT (JSON Web Tokens).</li>
+<li class=""><strong>Authorizers (Lambda / JWT):</strong> Implementación de funciones de autorización dedicadas en el API Gateway para validar firmas de tokens de acceso antes de enrutar las peticiones al backend.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Validación de peticiones entrantes:</strong> El API Gateway puede contrastar las solicitudes contra esquemas JSON antes de invocar las funciones; si la estructura o los datos son inválidos, la petición se descarta de inmediato con un error <code>400 Bad Request</code>, protegiendo el cómputo y la base de datos.</p>
+</li>
+<li class="">
+<p><strong>Firewall de Aplicaciones Web (WAF):</strong> Desplegar reglas de WAF delante de las APIs permite mitigar ataques comunes (como inyecciones SQL o Cross-Site Scripting) y aplicar límites de tráfico (<em>throttling</em>) por dirección IP.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=cifrado-y-gestión-segura-de-secretos>Cifrado y Gestión Segura de Secretos<a href=#cifrado-y-gestión-segura-de-secretos class=hash-link aria-label="Enlace directo al Cifrado y Gestión Segura de Secretos" title="Enlace directo al Cifrado y Gestión Segura de Secretos" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Cifrado en tránsito:</strong> Toda la comunicación entre clientes, APIs y servicios gestionados debe realizarse de forma obligatoria a través de HTTPS/TLS, complementada por la firma de peticiones de API (como Signature Version 4).</p>
+</li>
+<li class="">
+<p><strong>Cifrado en reposo:</strong> Se debe habilitar el cifrado en cada capa de persistencia (tablas de DynamoDB, colas SQS, buckets de almacenamiento S3) gestionando las claves criptográficas mediante servicios centralizados como AWS Key Management Service (KMS).</p>
+</li>
+<li class="">
+<p><strong>Bóvedas de secretos:</strong> Las credenciales de bases de datos externas, claves de API de terceros y certificados no deben colocarse en texto plano en variables de entorno; deben almacenarse en servicios como <strong>AWS Secrets Manager</strong> o <strong>Systems Manager Parameter Store</strong>, los cuales permiten rotación automática y entrega cifrada en tiempo de ejecución.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=cadena-de-suministro-y-firmado-de-código>Cadena de Suministro y Firmado de Código<a href=#cadena-de-suministro-y-firmado-de-código class=hash-link aria-label="Enlace directo al Cadena de Suministro y Firmado de Código" title="Enlace directo al Cadena de Suministro y Firmado de Código" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Escaneo de dependencias:</strong> Dado que las dependencias externas (paquetes npm, módulos pip, etc.) se empaquetan y ejecutan con los mismos permisos que la lógica de la función, deben auditarse continuamente para prevenir vulnerabilidades de código de terceros.</p>
+</li>
+<li class="">
+<p><strong>Firmado de código (<em>Code Signing</em>):</strong> Permite verificar que el artefacto desplegado proviene de una fuente autorizada y no ha sido alterado de forma maliciosa durante el pipeline de integración o despliegue.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=mitigación-de-riesgos-específicos>Mitigación de Riesgos Específicos<a href=#mitigación-de-riesgos-específicos class=hash-link aria-label="Enlace directo al Mitigación de Riesgos Específicos" title="Enlace directo al Mitigación de Riesgos Específicos" translate=no>​</a></h4>
+<p><strong>DoS y <em>Denial of Wallet</em></strong></p>
+<ul>
+<li class="">
+<p><strong>Throttling y cuotas de uso:</strong> Configurar límites de velocidad (<em>rate limiting</em>) y cuotas por cliente en el API Gateway para evitar sobrecargas del sistema.</p>
+</li>
+<li class="">
+<p><strong>Control de concurrencia y tiempos de espera (<em>Timeouts</em>):</strong> Asignar tiempos de ejecución ajustados y límites de ejecuciones concurrentes en las funciones serverless para impedir que bucles infinitos o peticiones masivas generen costes desmedidos (<em>Denial of Wallet</em>) o agoten la capacidad de la cuenta.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=observabilidad-y-detección-de-amenazas>Observabilidad y Detección de Amenazas<a href=#observabilidad-y-detección-de-amenazas class=hash-link aria-label="Enlace directo al Observabilidad y Detección de Amenazas" title="Enlace directo al Observabilidad y Detección de Amenazas" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Auditoría con CloudTrail:</strong> Registrar y centralizar todas las llamadas y eventos de API realizadas por usuarios, roles y servicios para mantener la trazabilidad de cualquier cambio en la infraestructura o acceso a datos.</p>
+</li>
+<li class="">
+<p><strong>Detección continua de anomalías:</strong> Herramientas como Amazon GuardDuty proporcionan análisis y protección contra comportamientos sospechosos (como ejecución de código malicioso o comunicación de funciones con direcciones IP peligrosas).</p>
+</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=aspectos-de-rendimiento><strong>Aspectos de rendimiento</strong><a href=#aspectos-de-rendimiento class=hash-link aria-label="Enlace directo al aspectos-de-rendimiento" title="Enlace directo al aspectos-de-rendimiento" translate=no>​</a></h2>
+<p>La optimización del rendimiento en funciones serverless (como <strong>AWS Lambda</strong> o <strong>Azure Functions</strong>) se enfoca en reducir la latencia de respuesta, mitigar los arranques en frío (<em>cold starts</em>) y balancear la asignación de recursos computacionales.</p>
+<p>A continuación se detallan las principales estrategias técnicas para optimizarlas:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=memoria-y-cpu>Memoria y CPU<a href=#memoria-y-cpu class=hash-link aria-label="Enlace directo al Memoria y CPU" title="Enlace directo al Memoria y CPU" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Relación directa entre RAM y CPU:</strong> En plataformas serverless como AWS Lambda, la asignación de capacidad de procesamiento (CPU) y recursos de red es directamente proporcional a la memoria RAM configurada (que puede ajustarse desde 128 MB hasta varios gigabytes).</p>
+</li>
+<li class="">
+<p><strong>El efecto de mayor memoria en el tiempo de ejecución:</strong> Incrementar la memoria asignada no solo evita errores por saturación de RAM, sino que otorga más potencia de CPU. En tareas con uso intensivo de cómputo, una función con 1024 MB puede completar su tarea en una fracción del tiempo que tardaría con 128 MB, logrando una latencia significativamente menor con un costo global prácticamente idéntico.</p>
+</li>
+<li class="">
+<p><strong>Ajuste continuo (<em>Power Tuning</em>):</strong> Se recomienda analizar el consumo real en herramientas de observabilidad como <strong>CloudWatch Lambda Insights</strong> o ejecutar herramientas automatizadas como <em>AWS Lambda Power Tuning</em> para encontrar el punto óptimo entre costo y velocidad de ejecución.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=mitigación-de-los-arranques-en-frío-cold-starts>Mitigación de los Arranques en Frío (<em>Cold Starts</em>)<a href=#mitigación-de-los-arranques-en-frío-cold-starts class=hash-link aria-label="Enlace directo al mitigación-de-los-arranques-en-frío-cold-starts" title="Enlace directo al mitigación-de-los-arranques-en-frío-cold-starts" translate=no>​</a></h4>
+<p>Cuando una función serverless se invoca por primera vez o necesita escalar para atender peticiones concurrentes, el proveedor debe aprovisionar un microentorno o contenedor y cargar el código, lo que añade una latencia inicial conocida como <em>cold start</em>. Para minimizar este impacto:</p>
+<ul>
+<li class="">
+<p><strong>Reducir el tamaño del paquete de despliegue:</strong> Mantener el paquete de código lo más pequeño posible. Es crucial excluir dependencias de desarrollo y subir únicamente los submódulos específicos necesarios de los SDKs en lugar de librerías enteras. Menor tamaño de paquete agiliza la descarga y descompresión en el entorno de ejecución.</p>
+</li>
+<li class="">
+<p><strong>Elección del lenguaje y runtime:</strong> Lenguajes interpretados como <strong>Node.js</strong> o <strong>Python</strong> presentan habitualmente tiempos de inicialización en frío sustancialmente menores que runtimes compilados basados en Java o .NET.</p>
+</li>
+<li class="">
+<p><strong>Concurrencia aprovisionada (<em>Provisioned Concurrency</em>):</strong> Para flujos con requerimientos estrictos de latencia donde no se tolera la variabilidad inicial, se puede configurar concurrencia aprovisionada para mantener instancias preinicializadas y en estado "tibio" (<em>warm</em>) de manera permanente.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=reutilización-del-contexto-de-ejecución-execution-context-reuse>Reutilización del Contexto de Ejecución (<em>Execution Context Reuse</em>)<a href=#reutilización-del-contexto-de-ejecución-execution-context-reuse class=hash-link aria-label="Enlace directo al reutilización-del-contexto-de-ejecución-execution-context-reuse" title="Enlace directo al reutilización-del-contexto-de-ejecución-execution-context-reuse" translate=no>​</a></h4>
+<p>El ciclo de vida de una función serverless consta de una fase de inicialización (<em>init</em>) y una fase de invocación (<em>invoke</em>):</p>
+<ul>
+<li class="">
+<p><strong>Inicialización fuera del manejador (<em>handler</em>):</strong> Todas las tareas que produzcan objetos reutilizables deben ejecutarse en el ámbito global/estático fuera de la función manejadora.</p>
+</li>
+<li class="">
+<p><strong>Persistencia de conexiones a bases de datos y clientes:</strong> Abrir conexiones a bases de datos (como MongoDB o PostgreSQL) y crear clientes de SDKs en el ámbito global permite reutilizar esas conexiones TCP/HTTP vivas en invocaciones posteriores que reutilicen el contenedor, evitando la penalización de reconexión y evitando agotar los límites de conexiones concurrentes del motor de base de datos.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=arquitectura-de-código-y-patrones-de-ejecución>Arquitectura de Código y Patrones de Ejecución<a href=#arquitectura-de-código-y-patrones-de-ejecución class=hash-link aria-label="Enlace directo al Arquitectura de Código y Patrones de Ejecución" title="Enlace directo al Arquitectura de Código y Patrones de Ejecución" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Principio de Responsabilidad Única (SRP):</strong> Diseñar funciones pequeñas y enfocadas en una sola tarea en lugar de crear funciones monolíticas pesadas (<em>Lambdaliths</em>). Las funciones específicas reducen la complejidad del código, el número de dependencias y el tiempo de arranque.</p>
+</li>
+<li class="">
+<p><strong>Evitar invocaciones síncronas entre funciones (<em>Functions calling functions</em>):</strong> Hacer que una función llame directamente a otra y espere su respuesta es un antipatrón; la primera función permanece ociosa esperando, acumulando tiempo facturable y consumiendo cuotas de concurrencia de la cuenta. Para coordinar tareas complejas, se debe utilizar orquestación de flujos de trabajo (como <strong>AWS Step Functions</strong>) o mensajería asíncrona mediante colas (SQS) o buses de eventos (EventBridge).</p>
+</li>
+<li class="">
+<p><strong>Procesamiento paralelo (<em>Fan-Out</em>):</strong> Para tareas masivas o procesamiento por lotes (como conversión de múltiples archivos o ingesta de datos), el patrón <em>fan-out</em> permite que una función inicial fragmente la carga y dispare múltiples funciones en paralelo, completando el proceso mucho más rápido.</p>
+</li>
+<li class="">
+<p><strong>Evitar recursividad descontrolada:</strong> No usar código recursivo directo que invoque la misma función o escriba al mismo canal que la disparó para prevenir bucles infinitos y estrangulamiento (<em>throttling</em>).</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=almacenamiento-red-y-caché>Almacenamiento, Red y Caché<a href=#almacenamiento-red-y-caché class=hash-link aria-label="Enlace directo al Almacenamiento, Red y Caché" title="Enlace directo al Almacenamiento, Red y Caché" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Ajuste de Timeouts:</strong> Configurar límites de tiempo (<em>timeouts</em>) estrictos y ajustados al tiempo esperado de respuesta de la lógica de negocio; esto garantiza que fallos en dependencias externas se corten de inmediato en lugar de esperar minutos gastando recursos.</p>
+</li>
+<li class="">
+<p><strong>Uso de cachés intermedias:</strong> Integrar capas de caché en memoria como <strong>Redis / Memcached</strong> (vía Amazon ElastiCache) o <strong>DynamoDB Accelerator (DAX)</strong> para datos de acceso recurrente, evitando consultas costosas a disco o bases de datos lentas.</p>
+</li>
+<li class="">
+<p><strong>Validación temprana en API Gateway:</strong> Activar la validación de solicitudes contra esquemas en el API Gateway para rechazar peticiones mal formadas en el perímetro antes de invocar la función de cómputo.</p>
+</li>
+<li class="">
+<p><strong>Procesadores modernos:</strong> Adoptar arquitecturas de procesador basadas en ARM (como procesadores Graviton), que habitualmente entregan mejor rendimiento por ciclo de cómputo y reducen los costos y consumo de energía.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=observabilidad-y-trazabilidad>Observabilidad y Trazabilidad<a href=#observabilidad-y-trazabilidad class=hash-link aria-label="Enlace directo al Observabilidad y Trazabilidad" title="Enlace directo al Observabilidad y Trazabilidad" translate=no>​</a></h4>
+<ul>
+<li class=""><strong>Rastreo distribuido:</strong> Implementar herramientas como <strong>AWS X-Ray</strong> para desglosar el tiempo de ejecución en subsegmentos y detectar exactamente qué llamada descendente (red, base de datos externa o API) está introduciendo latencia.</li>
+<li class=""><strong>Librerías estandarizadas:</strong> Emplear librerías como <strong>AWS Lambda Powertools</strong> para estructurar logs, métricas y trazado eficiente sin sobrecargar el código de la función.</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=aws-lamba-sobre-ec2><strong>AWS Lamba sobre EC2</strong><a href=#aws-lamba-sobre-ec2 class=hash-link aria-label="Enlace directo al aws-lamba-sobre-ec2" title="Enlace directo al aws-lamba-sobre-ec2" translate=no>​</a></h2>
+<p>La principal diferencia entre <strong>AWS Lambda</strong> y las instancias <strong>Amazon EC2</strong> radica en el modelo de computación: mientras que EC2 pertenece al modelo <strong>IaaS</strong> (<em>Infrastructure as a Service</em>) donde se aprovisionan y administran servidores virtuales, Lambda es una plataforma <strong>serverless</strong> o <strong>FaaS</strong> (<em>Function as a Service</em>) diseñada para ejecutar código en respuesta a eventos con cero administración de infraestructura.</p>
+<p>A continuación se detallan las ventajas más significativas de AWS Lambda frente a EC2:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=cero-administración>Cero administración<a href=#cero-administración class=hash-link aria-label="Enlace directo al Cero administración" title="Enlace directo al Cero administración" translate=no>​</a></h4>
+<ul>
+<li class=""><strong>AWS Lambda:</strong> Elimina por completo las tareas operativas de aprovisionamiento, configuración del sistema operativo, aplicación de parches de seguridad y mantenimiento de hardware. El desarrollador únicamente carga su código y define las fuentes de eventos.</li>
+<li class=""><strong>Amazon EC2:</strong> Requiere que el usuario asuma la gestión completa del sistema operativo invitado (<em>guest OS</em>), parches de software, librerías, dependencias, espacio en disco y configuración de red.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelo-de-cobro-por-uso-real-pay-per-use>Modelo de cobro por uso real (<em>Pay-per-Use</em>)<a href=#modelo-de-cobro-por-uso-real-pay-per-use class=hash-link aria-label="Enlace directo al modelo-de-cobro-por-uso-real-pay-per-use" title="Enlace directo al modelo-de-cobro-por-uso-real-pay-per-use" translate=no>​</a></h4>
+<p><strong>sin capacidad ociosa</strong></p>
+<ul>
+<li class=""><strong>AWS Lambda:</strong> La facturación es granular y se cobra estrictamente por el número de solicitudes y la duración exacta de ejecución (medida en milisegundos o fracciones de 100 ms) junto con la memoria RAM consumida. Si no se reciben peticiones o la función está inactiva, <strong>el costo es cero</strong>, eliminando el gasto por capacidad ociosa.</li>
+<li class=""><strong>Amazon EC2:</strong> Se factura de forma continua (por hora o por segundo) mientras la instancia permanezca encendida, independientemente de si está procesando tráfico o si la CPU está al 0% de uso.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=escalabilidad-automática-inmediata-y-scale-to-zero>Escalabilidad automática inmediata y <em>Scale to Zero</em><a href=#escalabilidad-automática-inmediata-y-scale-to-zero class=hash-link aria-label="Enlace directo al escalabilidad-automática-inmediata-y-scale-to-zero" title="Enlace directo al escalabilidad-automática-inmediata-y-scale-to-zero" translate=no>​</a></h4>
+<ul>
+<li class=""><strong>AWS Lambda:</strong> Escala de manera horizontal automática e instantánea ejecutando tantas copias en paralelo de la función como peticiones o eventos concurrentes lleguen. Cuando el tráfico finaliza, el entorno se desasigna automáticamente y escala a cero (<em>scale to zero</em>).</li>
+<li class=""><strong>Amazon EC2:</strong> Para escalar requiere configurar grupos de Auto Scaling, definir políticas basadas en métricas de CloudWatch (como porcentaje de CPU) y asociar balanceadores de carga (ELB). Además, arrancar una nueva instancia EC2 toma minutos.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=alta-disponibilidad-y-tolerancia-a-fallos-incorporada>Alta disponibilidad y tolerancia a fallos incorporada<a href=#alta-disponibilidad-y-tolerancia-a-fallos-incorporada class=hash-link aria-label="Enlace directo al Alta disponibilidad y tolerancia a fallos incorporada" title="Enlace directo al Alta disponibilidad y tolerancia a fallos incorporada" translate=no>​</a></h4>
+<ul>
+<li class=""><strong>AWS Lambda:</strong> Se ejecuta por defecto de manera distribuida y redundante a través de múltiples <strong>Zonas de Disponibilidad (AZs)</strong> dentro de una región. Esto garantiza tolerancia a fallos nativa sin necesidad de diseñar clústeres redundantes.</li>
+<li class=""><strong>Amazon EC2:</strong> Una instancia individual reside en una sola Zona de Disponibilidad. Lograr alta disponibilidad exige que el arquitecto despliegue múltiples instancias en distintas AZs y distribuya el tráfico mediante Elastic Load Balancing.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=integración-nativa-orientada-a-eventos-event-driven>Integración nativa orientada a eventos (<em>Event-Driven</em>)<a href=#integración-nativa-orientada-a-eventos-event-driven class=hash-link aria-label="Enlace directo al integración-nativa-orientada-a-eventos-event-driven" title="Enlace directo al integración-nativa-orientada-a-eventos-event-driven" translate=no>​</a></h4>
+<ul>
+<li class=""><strong>AWS Lambda:</strong> Se integra de forma directa como consumidor reactivo de eventos con decenas de servicios de AWS (como cargas de archivos en S3, modificaciones en DynamoDB, mensajes en SQS o peticiones en API Gateway).</li>
+<li class=""><strong>Amazon EC2:</strong> Para procesar estos eventos habitualmente requiere implementar demonios en segundo plano o procesos que realicen sondeos continuos (<em>polling</em>), consumiendo recursos de cómputo constantes.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=resumen-comparativo>Resumen Comparativo<a href=#resumen-comparativo class=hash-link aria-label="Enlace directo al Resumen Comparativo" title="Enlace directo al Resumen Comparativo" translate=no>​</a></h3>
+<table><thead><tr><th style=text-align:left>Característica<th style=text-align:left>AWS Lambda (Serverless / FaaS)<th style=text-align:left>Amazon EC2 (IaaS)<tbody><tr><td style=text-align:left><strong>Administración</strong><td style=text-align:left><strong>Cero gestión:</strong> AWS administra SO, parches y hardware.<td style=text-align:left><strong>Total:</strong> El usuario gestiona SO, actualizaciones y configuración.<tr><td style=text-align:left><strong>Modelo de costos</strong><td style=text-align:left>Por solicitud y tiempo de cómputo en ejecución (0$ en reposo).<td style=text-align:left>Por tiempo de encendido de la instancia (activa o inactiva).<tr><td style=text-align:left><strong>Escalamiento</strong><td style=text-align:left>Automático, por evento y capaz de escalar a cero.<td style=text-align:left>Mediante Auto Scaling y balanceadores; requiere minutos para aprovisionar.<tr><td style=text-align:left><strong>Alta disponibilidad</strong><td style=text-align:left>Multi-AZ nativa e integrada.<td style=text-align:left>Requiere arquitectura explícita multi-AZ con ELB.<tr><td style=text-align:left><strong>Límites de tiempo</strong><td style=text-align:left>Tiempo máximo de ejecución de 15 minutos por invocación.<td style=text-align:left>Sin límite de tiempo (procesos continuos 24/7).<tr><td style=text-align:left><strong>Control del entorno</strong><td style=text-align:left>Abstraído (lenguajes y runtimes soportados).<td style=text-align:left>Acceso raíz completo y configuración personalizada de red y hardware.</table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=cuándo-sigue-siendo-preferible-ec2>¿Cuándo sigue siendo preferible EC2?<a href=#cuándo-sigue-siendo-preferible-ec2 class=hash-link aria-label="Enlace directo al ¿Cuándo sigue siendo preferible EC2?" title="Enlace directo al ¿Cuándo sigue siendo preferible EC2?" translate=no>​</a></h3>
+<p>A pesar de las ventajas de Lambda, EC2 es la opción adecuada cuando se requiere:</p>
+<ul>
+<li class="">Tareas de procesamiento de muy larga duración que superen los 15 minutos de ejecución (como ciertos trabajos <em>batch</em> masivos).</li>
+<li class="">Cargas continuas de cálculo intensivo (<em>HPC</em>) o acceso directo a aceleradores hardware (GPUs) y configuraciones a bajo nivel del kernel del sistema operativo.</li>
+<li class="">Aplicaciones heredadas monolíticas (<em>legacy</em>) difíciles de descomponer en funciones independientes.</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=comparativa-en-cloud><strong>Comparativa en cloud</strong><a href=#comparativa-en-cloud class=hash-link aria-label="Enlace directo al comparativa-en-cloud" title="Enlace directo al comparativa-en-cloud" translate=no>​</a></h2>
+<p>El ecosistema <strong>serverless</strong> abarca múltiples capas arquitectónicas diseñadas para eliminar la gestión de servidores, escalar automáticamente hasta cero y cobrar estrictamente por el consumo realizado. Los tres principales proveedores de nube pública (<strong>AWS</strong>, <strong>Google Cloud Platform - GCP</strong> y <strong>Microsoft Azure</strong>) ofrecen alternativas equivalentes y maduras para cada capa.</p>
+<p>A continuación se presenta una comparativa técnica detallada estructurada por capas y categorías de servicio.</p>
+<ul>
+<li class="">
+<p><strong>AWS (AWS Lambda):</strong> Pionero del modelo FaaS. Destaca por su profunda integración nativa con más de 30 servicios de AWS, soporte para múltiples lenguajes (Node.js, Python, Java, C#, Go, PowerShell) y empaquetado de contenedores de hasta 10 GB. Su tiempo límite máximo de ejecución por invocación es de 15 minutos.</p>
+</li>
+<li class="">
+<p><strong>GCP (Cloud Functions):</strong> Diseñado para eventos ligeros y microservicios reactivos en la nube de Google. Se integra directamente con Cloud Storage, Cloud Pub/Sub y Eventarc. Soporta Node.js, Python, Go, Java, .NET y Ruby. Ofrece tiempos de respuesta muy rápidos y simplicidad de despliegue.</p>
+</li>
+<li class="">
+<p><strong>Azure (Azure Functions):</strong> Motor de funciones basado en desencadenadores (<em>triggers</em>) y enlaces (<em>bindings</em>) declarativos que reducen drásticamente el código de conexión a bases de datos o colas. Soporta C#, F#, JavaScript, Python, PowerShell y Java. Con la extensión <strong>Durable Functions</strong>, permite orquestar flujos y tareas con estado (<em>stateful</em>) de manera nativa mediante código.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=contenedores>Contenedores<a href=#contenedores class=hash-link aria-label="Enlace directo al Contenedores" title="Enlace directo al Contenedores" translate=no>​</a></h4>
+<p>Ejecutan contenedores completos sin tener que gestionar máquinas virtuales, nodos ni clústeres subyacentes.</p>
+<ul>
+<li class="">
+<p><strong>AWS (AWS Fargate):</strong> Motor de cómputo serverless que ejecuta tareas en <strong>Amazon ECS</strong> y <strong>Amazon EKS</strong>. Es ideal para cargas de trabajo en contenedores aisladas, tareas batch y microservicios continuos sin preocuparse por la selección de instancias EC2 o parches.</p>
+</li>
+<li class="">
+<p><strong>GCP (Cloud Run):</strong> Plataforma serverless basada en el estándar abierto Knative que ejecuta contenedores HTTP sin estado. Destaca por su velocidad de despliegue, soporte para cualquier lenguaje empaquetado en Docker, escalado automático rápido a cero y capacidad de concurrencia múltiple por contenedor.</p>
+</li>
+<li class="">
+<p><strong>Azure (Azure Container Instances - ACI / Azure Container Apps - ACA):</strong></p>
+<ul>
+<li class=""><em>ACI:</em> La forma más rápida y sencilla de ejecutar un contenedor aislado en segundos sin orquestación pesada.</li>
+<li class=""><em>ACA:</em> Plataforma serverless diseñada específicamente para microservicios y APIs basada en Kubernetes, integrada de fábrica con <strong>KEDA</strong> (escalado basado en eventos) y <strong>Dapr</strong> (runtime de aplicaciones distribuidas).</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=bases-de-datos-y-almacenamiento>Bases de Datos y Almacenamiento<a href=#bases-de-datos-y-almacenamiento class=hash-link aria-label="Enlace directo al Bases de Datos y Almacenamiento" title="Enlace directo al Bases de Datos y Almacenamiento" translate=no>​</a></h4>
+<p>Bases de datos que escalan automáticamente su capacidad de procesamiento y almacenamiento bajo demanda.</p>
+<ul>
+<li class=""><strong>NoSQL Operacional / Documental:</strong>
+<ul>
+<li class=""><strong>AWS DynamoDB:</strong> Base de datos NoSQL clave-valor y documental totalmente gestionada, con latencia de milisegundos de un solo dígito a cualquier escala y modo de capacidad bajo demanda.</li>
+<li class=""><strong>GCP Cloud Firestore:</strong> Base de datos NoSQL de documentos sin servidor, con sincronización de datos en tiempo real, soporte offline para clientes web/móviles y transacciones ACID.</li>
+<li class=""><strong>Azure Cosmos DB:</strong> Base de datos multimodelo distribuida globalmente con latencia garantizada de milisegundos, SLAs del 99.999% y modelo de facturación serverless por unidades de solicitud (RU).</li>
+</ul>
+</li>
+<li class=""><strong>Analítica y Data Warehouse Serverless:</strong>
+<ul>
+<li class=""><strong>AWS Athena:</strong> Motor de consultas interactivas serverless basado en SQL estándar para consultar datos directamente sobre buckets de Amazon S3 sin servidores.</li>
+<li class=""><strong>GCP BigQuery:</strong> Almacén de datos analítico (<em>data warehouse</em>) totalmente serverless, con separación de cómputo y almacenamiento, capaz de procesar petabytes en minutos mediante SQL estándar y capacidades de Machine Learning integradas (BigQuery ML).</li>
+<li class=""><strong>Azure Synapse Serverless SQL Pools:</strong> Servicio de consulta bajo demanda que permite consultar y transformar archivos Parquet/CSV directamente en el Data Lake usando sintaxis T-SQL sin aprovisionar clústeres.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=orquestación>Orquestación<a href=#orquestación class=hash-link aria-label="Enlace directo al Orquestación" title="Enlace directo al Orquestación" translate=no>​</a></h4>
+<p><strong>Enrutamiento de Eventos y Mensajería</strong></p>
+<p>Componentes reactivos que desacoplan las piezas arquitectónicas.</p>
+<ul>
+<li class=""><strong>Orquestación de Flujos de Trabajo:</strong>
+<ul>
+<li class=""><strong>AWS:</strong> <em>AWS Step Functions</em> (coordinación de microservicios y tareas distribuidas mediante máquinas de estado visuales y declarativas).</li>
+<li class=""><strong>GCP:</strong> <em>Cloud Workflows</em> (orquestador serverless de baja latencia para coordinar APIs HTTP y servicios de Google Cloud).</li>
+<li class=""><strong>Azure:</strong> <em>Azure Logic Apps</em> (plataforma de integración y flujos de trabajo sin código con cientos de conectores empresariales predefinidos).</li>
+</ul>
+</li>
+<li class=""><strong>Buses de Eventos y Colas:</strong>
+<ul>
+<li class=""><strong>AWS:</strong> <em>Amazon EventBridge</em> (bus de eventos serverless con filtrado avanzado y reglas), <em>Amazon SNS</em> (publicación/suscripción) y <em>Amazon SQS</em> (colas desacopladas).</li>
+<li class=""><strong>GCP:</strong> <em>Cloud Pub/Sub</em> (ingesta y distribución masiva de eventos en tiempo real) y <em>Eventarc</em> (enrutamiento de eventos hacia Cloud Run o Cloud Functions).</li>
+<li class=""><strong>Azure:</strong> <em>Azure Event Grid</em> (enrutamiento reactivo de eventos a gran escala con entrega de alta disponibilidad) y <em>Azure Service Bus</em> (mensajería empresarial con colas y tópicos).</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=tabla-comparativa>Tabla comparativa<a href=#tabla-comparativa class=hash-link aria-label="Enlace directo al Tabla comparativa" title="Enlace directo al Tabla comparativa" translate=no>​</a></h3>
+<table><thead><tr><th style=text-align:left>Capa Arquitectónica<th style=text-align:left>AWS<th style=text-align:left>Google Cloud Platform (GCP)<th style=text-align:left>Microsoft Azure<tbody><tr><td style=text-align:left><strong>FaaS (Funciones)</strong><td style=text-align:left>AWS Lambda<td style=text-align:left>Cloud Functions<td style=text-align:left>Azure Functions<tr><td style=text-align:left><strong>CaaS (Contenedores)</strong><td style=text-align:left>AWS Fargate<td style=text-align:left>Cloud Run<td style=text-align:left>Azure Container Apps / ACI<tr><td style=text-align:left><strong>Bases de Datos NoSQL</strong><td style=text-align:left>DynamoDB<td style=text-align:left>Firestore / Datastore<td style=text-align:left>Cosmos DB<tr><td style=text-align:left><strong>Analítica / Data Warehouse</strong><td style=text-align:left>Amazon Athena / Redshift Serverless<td style=text-align:left>BigQuery<td style=text-align:left>Synapse Serverless SQL Pools<tr><td style=text-align:left><strong>Orquestación de Flujos</strong><td style=text-align:left>AWS Step Functions<td style=text-align:left>Cloud Workflows<td style=text-align:left>Azure Logic Apps / Durable Functions<tr><td style=text-align:left><strong>Buses de Eventos</strong><td style=text-align:left>Amazon EventBridge<td style=text-align:left>Eventarc / Cloud Pub/Sub<td style=text-align:left>Azure Event Grid<tr><td style=text-align:left><strong>Colas de Mensajes</strong><td style=text-align:left>Amazon SQS<td style=text-align:left>Cloud Pub/Sub<td style=text-align:left>Azure Service Bus (Queues)<tr><td style=text-align:left><strong>API Gateways</strong><td style=text-align:left>Amazon API Gateway<td style=text-align:left>API Gateway / Cloud Endpoints<td style=text-align:left>Azure API Management (Consumption Tier)<tr><td style=text-align:left><strong>Almacenamiento de Objetos</strong><td style=text-align:left>Amazon S3<td style=text-align:left>Cloud Storage<td style=text-align:left>Azure Blob Storage</table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=fortalezas-clave>Fortalezas clave<a href=#fortalezas-clave class=hash-link aria-label="Enlace directo al Fortalezas clave" title="Enlace directo al Fortalezas clave" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p><strong>AWS:</strong> Posee el ecosistema serverless más veterano, extenso y adoptado. Destaca por su soporte para arquitecturas <em>functionless</em> (integración directa entre API Gateway, EventBridge, SQS y DynamoDB sin necesidad de escribir funciones intermedias).</p>
+</li>
+<li class="">
+<p><strong>GCP:</strong> Sobresale en la simplicidad para desarrolladores y el procesamiento masivo de datos. Su producto estrella, <strong>Cloud Run</strong>, simplificó el modelo serverless al estandarizarlo sobre contenedores Docker con portabilidad total (Knative), mientras que <strong>BigQuery</strong> es el estándar de referencia en analítica serverless.</p>
+</li>
+<li class="">
+<p><strong>Azure:</strong> Ofrece la mejor integración para entornos empresariales y corporativos Microsoft (.NET, Active Directory/Entra ID). Su modelo de enlaces (<em>bindings</em>) en <strong>Azure Functions</strong> y el soporte de flujos de trabajo con estado mediante <strong>Durable Functions</strong> y <strong>Logic Apps</strong> facilitan la orquestación compleja de procesos de negocio.</p>
+</li>
+</ol>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=costos-comparados><strong>Costos comparados</strong><a href=#costos-comparados class=hash-link aria-label="Enlace directo al costos-comparados" title="Enlace directo al costos-comparados" translate=no>​</a></h2>
+<p>La comparación de costos entre <strong>AWS Lambda</strong> y las funciones serverless de <strong>Google Cloud (Cloud Functions)</strong> se fundamenta en un modelo común de pago por uso (<em>pay-as-you-go</em>), pero presenta diferencias técnicas en sus métricas de cálculo, límites del nivel gratuito (<em>Free Tier</em>) y tarifas por invocación y cómputo.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelo-de-facturación>Modelo de Facturación<a href=#modelo-de-facturación class=hash-link aria-label="Enlace directo al Modelo de Facturación" title="Enlace directo al Modelo de Facturación" translate=no>​</a></h3>
+<p><strong>Métricas Principales</strong></p>
+<ul>
+<li class="">
+<p><strong>AWS Lambda:</strong></p>
+<ul>
+<li class=""><strong>Invocaciones:</strong> Se cobra por cada solicitud o disparo de la función.</li>
+<li class=""><strong>Tiempo de cómputo y memoria:</strong> El costo se calcula en <strong>GB-segundos</strong> (memoria RAM asignada multiplicada por la duración de la ejecución, medida en incrementos de 100 ms).</li>
+<li class=""><strong>CPU vinculada a la memoria:</strong> El usuario no configura ni paga la CPU de forma separada; la capacidad de procesamiento (CPU) se asigna de manera automáticamente proporcional a la cantidad de memoria RAM configurada. Además, permite optar por procesadores <strong>ARM (Graviton2)</strong>, lo que reduce el costo por GB-segundo frente a arquitecturas x86 estándar.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Google Cloud Functions (GCF):</strong></p>
+<ul>
+<li class=""><strong>Invocaciones:</strong> Se factura por el número de veces que se ejecuta la función a partir de eventos o peticiones HTTP.</li>
+<li class=""><strong>Cómputo desagregado (CPU y Memoria):</strong> A diferencia de Lambda, GCP calcula y factura el consumo de cómputo desglosando la memoria consumida (GB-segundo) y la capacidad de procesamiento de procesador utilizada (<strong>GHz-segundo</strong> de utilización de cómputo).</li>
+<li class=""><strong>Tráfico de salida (<em>Network Egress</em>):</strong> El tráfico de red saliente hacia Internet o entre regiones se factura por GB transferido.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=comparativa-del-nivel-gratuito>Comparativa del Nivel Gratuito<a href=#comparativa-del-nivel-gratuito class=hash-link aria-label="Enlace directo al Comparativa del Nivel Gratuito" title="Enlace directo al Comparativa del Nivel Gratuito" translate=no>​</a></h3>
+<p>Ambas plataformas incluyen asignaciones gratuitas mensuales que no caducan al terminar el primer año:</p>
+<ul>
+<li class="">
+<p><strong>AWS Lambda:</strong></p>
+<ul>
+<li class=""><strong>1.000.000 de solicitudes</strong> gratuitas por mes por cuenta.</li>
+<li class=""><strong>400.000 GB-segundos</strong> de cómputo gratuitos al mes.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Google Cloud Functions:</strong></p>
+<ul>
+<li class=""><strong>2.000.000 de invocaciones</strong> gratuitas por mes.</li>
+<li class=""><strong>5 GB de transferencia de red saliente (<em>egress</em>)</strong> gratuita mensual.</li>
+<li class="">Cuotas mensuales de GHz-segundos y GB-segundos de cómputo dentro del programa <em>Always Free</em> de GCP.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=costos-de-invocación>Costos de Invocación<a href=#costos-de-invocación class=hash-link aria-label="Enlace directo al Costos de Invocación" title="Enlace directo al Costos de Invocación" translate=no>​</a></h3>
+<ul>
+<li class="">
+<p><strong>AWS Lambda:</strong> Cobro fijo de <strong>$0.20 por cada 1 millón de solicitudes</strong> adicionales.</p>
+</li>
+<li class="">
+<p><strong>Google Cloud Functions:</strong> Cobro de <strong>$0.40 por cada 1 millón de invocaciones</strong> una vez superados los 2 millones de cortesía.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=costos-asociados>Costos Asociados<a href=#costos-asociados class=hash-link aria-label="Enlace directo al Costos Asociados" title="Enlace directo al Costos Asociados" translate=no>​</a></h3>
+<p>Al evaluar el costo total de la arquitectura, deben considerarse los servicios integrados:</p>
+<ul>
+<li class="">
+<p><strong>Puertas de enlace de API:</strong> Exponer funciones mediante HTTP suele requerir servicios de API. En AWS, <strong>Amazon API Gateway</strong> agrega un costo (aproximadamente $3.50 por millón de llamadas tras el período inicial de free tier), mientras que en GCP se puede invocar directamente mediante endpoints HTTP nativos de la función o mediante Cloud Endpoints.</p>
+</li>
+<li class="">
+<p><strong>Monitoreo y almacenamiento de registros:</strong></p>
+<ul>
+<li class="">En AWS, los registros y métricas enviados a <strong>Amazon CloudWatch</strong> (ingesta, almacenamiento y alarmas) suelen representar una de las partidas más significativas del gasto total en aplicaciones serverless.</li>
+<li class="">En GCP, el almacenamiento y exportación de métricas y registros mediante <strong>Cloud Logging</strong> y <strong>Cloud Monitoring</strong> genera cargos basados en el volumen de datos retenido una vez superadas las cuotas gratuitas del proyecto.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Transferencia de datos (<em>Egress</em>):</strong> La subida de datos (<em>ingress</em>) es gratuita en ambos proveedores, pero la transferencia de datos hacia clientes externos en Internet o entre distintas regiones geográficas incurre en costos adicionales por gigabyte.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=tabla-resumen>Tabla Resumen<a href=#tabla-resumen class=hash-link aria-label="Enlace directo al Tabla Resumen" title="Enlace directo al Tabla Resumen" translate=no>​</a></h3>
+<table><thead><tr><th style=text-align:left>Factor de Costo<th style=text-align:left>AWS Lambda<th style=text-align:left>Google Cloud Functions<tbody><tr><td style=text-align:left><strong>Invocaciones gratuitas (al mes)</strong><td style=text-align:left>1.000.000<td style=text-align:left><strong>2.000.000</strong><tr><td style=text-align:left><strong>Tarifa por millón de invocaciones</strong><td style=text-align:left><strong>$0.20</strong><td style=text-align:left>$0.40<tr><td style=text-align:left><strong>Métrica de cobro de cómputo</strong><td style=text-align:left>GB-segundo (memoria configurada; CPU proporcional)<td style=text-align:left>GHz-segundo (CPU) + GB-segundo (Memoria)<tr><td style=text-align:left><strong>Optimización de procesador</strong><td style=text-align:left>Soporta instancias ARM (Graviton2) de menor costo<td style=text-align:left>Opciones de asignación de CPU y concurrencia (Gen 2 / Cloud Run)<tr><td style=text-align:left><strong>Tráfico saliente (<em>Egress</em>) gratuito</strong><td style=text-align:left>Varía según el nivel gratuito general de AWS<td style=text-align:left><strong>5 GB mensuales incluidos</strong></table>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=aws-lambda><strong>AWS Lambda</strong><a href=#aws-lambda class=hash-link aria-label="Enlace directo al aws-lambda" title="Enlace directo al aws-lambda" translate=no>​</a></h2>
+<p><img decoding=async loading=lazy src=/informatica/assets/images/aws_lambda-a9341a7f4f5b6e98014c6808fac9d15c.jpg width=1888 height=1034 class=img_ev3q /></p>
+<p><strong>AWS Lambda</strong> es un servicio de cómputo serverless (<em>Function as a Service</em> o FaaS) de administración cero que ejecuta código en respuesta a eventos o peticiones directas sin requerir el aprovisionamiento ni la gestión de servidores.</p>
+<p>Su funcionamiento interno se organiza en las siguientes etapas y componentes clave:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=el-ciclo-de-ejecución-y-los-entornos-de-cómputo>El ciclo de ejecución y los entornos de cómputo<a href=#el-ciclo-de-ejecución-y-los-entornos-de-cómputo class=hash-link aria-label="Enlace directo al El ciclo de ejecución y los entornos de cómputo" title="Enlace directo al El ciclo de ejecución y los entornos de cómputo" translate=no>​</a></h4>
+<p>Aunque el usuario no gestiona infraestructura, el código se ejecuta sobre una flota administrada por AWS en múltiples Zonas de Disponibilidad:</p>
+<ul>
+<li class=""><strong>Inicialización (<em>Cold Start</em> vs. <em>Warm Start</em>):</strong> Cuando se dispara una función, Lambda verifica si existe un entorno de ejecución activo y desocupado.<!-- -->
+<ul>
+<li class=""><strong>Arranque en frío (<em>Cold start</em>):</strong> Si no hay un contenedor disponible o la función estaba inactiva, Lambda descarga el paquete de código, inicia el entorno de ejecución (microVM) y ejecuta el código estático fuera del manejador (<em>init phase</em>).</li>
+<li class=""><strong>Contenedor caliente (<em>Warm execution</em>):</strong> Si un contenedor ya está activo tras una invocación reciente, reutiliza el entorno directamente, evitando la latencia de inicialización.</li>
+</ul>
+</li>
+<li class=""><strong>El Manejador (<em>Handler</em>):</strong> La ejecución comienza en una función o método específico denominado <em>handler</em>, el cual recibe dos argumentos esenciales:<!-- -->
+<ul>
+<li class=""><strong>Objeto <code>event</code>:</strong> Contiene la carga útil (<em>payload</em>) y los metadatos específicos del servicio que disparó la función (por ejemplo, el bucket y nombre de archivo si viene de Amazon S3, o cabeceras y parámetros HTTP si proviene de API Gateway).</li>
+<li class=""><strong>Objeto <code>context</code>:</strong> Provee información del entorno en tiempo de ejecución, como el tiempo restante antes del <em>timeout</em> y el flujo de logs en Amazon CloudWatch.</li>
+</ul>
+</li>
+<li class=""><strong>Naturaleza efímera y escalado a cero (<em>Scale to Zero</em>):</strong> Las funciones son sin estado (<em>stateless</em>). Una vez que el código responde o agota su tiempo asignado, el entorno queda en reposo y, tras un período de inactividad, los recursos se liberan, reduciendo el consumo a cero.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelos-de-invocación>Modelos de invocación<a href=#modelos-de-invocación class=hash-link aria-label="Enlace directo al Modelos de invocación" title="Enlace directo al Modelos de invocación" translate=no>​</a></h4>
+<p>Lambda interactúa con los orígenes de eventos mediante tres mecanismos principales:</p>
+<ul>
+<li class="">
+<p><strong>Modelo Push (Fuentes de eventos sin flujo):</strong> Servicios como <strong>Amazon S3</strong>, <strong>Amazon SNS</strong>, <strong>Amazon EventBridge</strong> o <strong>Amazon API Gateway</strong> invocan directamente a la función cuando ocurre una acción (como la subida de un archivo o la llegada de una solicitud web).</p>
+</li>
+<li class="">
+<p><strong>Modelo Pull (Fuentes de eventos basadas en flujo/colas):</strong> Para servicios de streaming como <strong>Amazon Kinesis Data Streams</strong> o <strong>Amazon DynamoDB Streams</strong>, Lambda sondea (<em>polls</em>) de manera continua las particiones (<em>shards</em>), obtiene los registros en lotes y ejecuta la función.</p>
+</li>
+<li class="">
+<p><strong>Síncrono vs. Asíncrono:</strong></p>
+<ul>
+<li class="">En una invocación <strong>síncrona</strong> (<code>RequestResponse</code>), el cliente espera el resultado de la función en tiempo real (habitual en APIs con API Gateway).</li>
+<li class="">En una invocación <strong>asíncrona</strong> (<code>Event</code>), Lambda encola el evento, responde de inmediato al emisor y gestiona reintentos automáticos en caso de fallo, pudiendo enviar los eventos fallidos a una cola de mensajes no entregados (<em>Dead Letter Queue</em> - DLQ).</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelo-de-seguridad-y-permisos>Modelo de seguridad y permisos<a href=#modelo-de-seguridad-y-permisos class=hash-link aria-label="Enlace directo al Modelo de seguridad y permisos" title="Enlace directo al Modelo de seguridad y permisos" translate=no>​</a></h4>
+<p>La seguridad de una función se estructura mediante dos tipos de políticas de IAM:</p>
+<ul>
+<li class="">
+<p><strong>Rol de ejecución (<em>Execution Role</em>):</strong> Es un rol de IAM asignado a la función que define a qué otros recursos de AWS tiene permiso de acceder mientras procesa el evento (por ejemplo, escribir logs en CloudWatch, leer de DynamoDB o acceder a S3).</p>
+</li>
+<li class="">
+<p><strong>Política de recursos (<em>Function Policy</em> / <em>Invocation Permissions</em>):</strong> Otorga permisos explícitos a servicios externos o cuentas de AWS para que puedan invocar la función de Lambda.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=escalamiento-recursos-y-costos>Escalamiento, recursos y costos<a href=#escalamiento-recursos-y-costos class=hash-link aria-label="Enlace directo al Escalamiento, recursos y costos" title="Enlace directo al Escalamiento, recursos y costos" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Escala por concurrencia:</strong> La unidad de escalado es la <strong>concurrencia</strong>. Si se reciben múltiples peticiones simultáneas, Lambda instancia copias independientes de la función para procesar cada evento en paralelo hasta el límite de concurrencia de la cuenta.</p>
+</li>
+<li class="">
+<p><strong>Asignación de hardware:</strong> El desarrollador únicamente define la <strong>memoria RAM</strong> (desde 128 MB hasta capacidades superiores); la capacidad de CPU y el ancho de banda de red se asignan de forma estrictamente proporcional a la memoria elegida.</p>
+</li>
+<li class="">
+<p><strong>Límites de tiempo:</strong> Cada invocación tiene un límite de ejecución configurable de hasta <strong>15 minutos</strong> (<em>timeout</em>).</p>
+</li>
+<li class="">
+<p><strong>Cobro por uso:</strong> Se factura únicamente por el tiempo exacto en que el código está en ejecución (medido en incrementos de 100 ms) y el número total de solicitudes, sin costo alguno mientras no haya tráfico.</p>
+</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=cloud-functions><strong>Cloud Functions</strong><a href=#cloud-functions class=hash-link aria-label="Enlace directo al cloud-functions" title="Enlace directo al cloud-functions" translate=no>​</a></h2>
+<p><img decoding=async loading=lazy src=/informatica/assets/images/cloud_functions-8795f4044e79e814faa96143bc582953.jpg width=1920 height=1036 class=img_ev3q /></p>
+<p><strong>Google Cloud Functions (GCF)</strong> es la plataforma de cómputo serverless bajo el modelo <em>Function as a Service</em> (FaaS) de Google Cloud Platform (GCP). Permite ejecutar pequeños fragmentos de código o lógica de negocio de ámbito específico sin necesidad de aprovisionar, administrar ni configurar servidores o entornos de ejecución.</p>
+<p>Su funcionamiento técnico se organiza en los siguientes pilares:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelo-orientado-a-eventos-y-tipos-de-triggers>Modelo Orientado a Eventos y Tipos de Triggers<a href=#modelo-orientado-a-eventos-y-tipos-de-triggers class=hash-link aria-label="Enlace directo al Modelo Orientado a Eventos y Tipos de Triggers" title="Enlace directo al Modelo Orientado a Eventos y Tipos de Triggers" translate=no>​</a></h4>
+<p>El principio central de Cloud Functions es reaccionar ante eventos. Se distinguen principalmente dos tipos de funciones según su origen de disparo:</p>
+<ul>
+<li class=""><strong>Funciones HTTP (<em>HTTP Functions</em>):</strong> Se invocan directamente mediante una solicitud web estándar (GET, POST, PUT, DELETE) a través de una URL o endpoint público o autenticado. Son ideales para construir APIs ligeras, webhooks o backend para aplicaciones móviles y web.</li>
+<li class=""><strong>Funciones en Segundo Plano (<em>Background / Event-driven Functions</em>):</strong> Se ejecutan de manera asíncrona en respuesta a eventos emitidos por otros servicios del ecosistema de Google Cloud o de terceros. Entre los desencadenadores habituales se encuentran:<!-- -->
+<ul>
+<li class=""><strong>Cloud Storage:</strong> Se dispara automáticamente cuando se crea, modifica, elimina o archiva un objeto o archivo dentro de un bucket (por ejemplo, para redimensionar imágenes o procesar archivos de carga).</li>
+<li class=""><strong>Cloud Pub/Sub:</strong> Se activa al publicarse un mensaje en un tópico o canal de mensajería asíncrona.</li>
+<li class=""><strong>Eventarc (GCF 2ª Generación):</strong> Permite canalizar más de 90 eventos directos procedentes de servicios de Google Cloud y eventos basados en el estándar CloudEvents.</li>
+<li class=""><strong>Cloud Firestore / Firebase:</strong> Reacciona ante inserciones, actualizaciones o eliminaciones de documentos en bases de datos NoSQL.</li>
+<li class=""><strong>Cloud Scheduler:</strong> Ejecución programada mediante expresiones temporales tipo <em>cron</em> (por ejemplo, para copias de seguridad periódicas o tareas de mantenimiento).</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=ciclo-de-vida-y-entorno-de-ejecución>Ciclo de Vida y Entorno de Ejecución<a href=#ciclo-de-vida-y-entorno-de-ejecución class=hash-link aria-label="Enlace directo al Ciclo de Vida y Entorno de Ejecución" title="Enlace directo al Ciclo de Vida y Entorno de Ejecución" translate=no>​</a></h4>
+<p>Aunque el desarrollador no ve servidores, Google gestiona la infraestructura subyacente:</p>
+<ol>
+<li class="">
+<p><strong>Despliegue:</strong> El código fuente se escribe en uno de los lenguajes soportados (como <strong>Python, Node.js, Java, Go, Ruby, PHP o .NET Core</strong>). El desarrollador define un punto de entrada (<em>entry point</em>), que es el nombre de la función o método que atenderá la llamada. Durante el despliegue, herramientas como <strong>Cloud Build</strong> compilan y empaquetan la función.</p>
+</li>
+<li class="">
+<p><strong>Invocación y Arranque en Frío (<em>Cold Start</em>):</strong> Cuando se recibe el primer evento o la función pasa de estar inactiva a recibir tráfico, la plataforma aprovisiona un entorno de ejecución ligero, carga el runtime y ejecuta el código de inicialización. Si ya existe una instancia activa reciente, se atiende de forma inmediata (<em>warm execution</em>).</p>
+</li>
+<li class="">
+<p><strong>Ejecución y Aislamiento:</strong> Cada invocación de una función tradicional procesa una petición a la vez dentro de un entorno seguro y aislado. En GCF de 2ª generación (construido sobre la infraestructura de Cloud Run), se añade soporte para concurrencia de peticiones en una misma instancia.</p>
+</li>
+<li class="">
+<p><strong>Desmantelamiento (<em>Scale to Zero</em>):</strong> Las funciones son inherentemente <strong>sin estado (<em>stateless</em>)</strong>. Una vez que el código finaliza su tarea o entrega el resultado, los recursos computacionales se liberan; si no hay tráfico entrante, el número de instancias activas desciende a cero sin generar costo alguno.</p>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=escalamiento-automático-y-límites-operativos>Escalamiento Automático y Límites Operativos<a href=#escalamiento-automático-y-límites-operativos class=hash-link aria-label="Enlace directo al Escalamiento Automático y Límites Operativos" title="Enlace directo al Escalamiento Automático y Límites Operativos" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Escalabilidad Elástica:</strong> GCF escala horizontalmente de manera automática según la carga entrante. Si de pronto llegan miles de peticiones o archivos simultáneos, Google levanta instantáneamente tantas copias de la función como sean necesarias.</p>
+</li>
+<li class="">
+<p><strong>Control de Instancias Máximas (<code>--max-instances</code>):</strong> Para proteger bases de datos relacionales u otros sistemas cliente frente a picos repentinos de concurrencia y controlar el costo, los desarrolladores pueden fijar un tope máximo de instancias concurrentes.</p>
+</li>
+<li class="">
+<p><strong>Tiempos de Espera (<em>Timeouts</em>):</strong> Cada función tiene un límite máximo de ejecución para evitar procesos bloqueados; el valor predeterminado típico es de 1 minuto, pudiendo configurarse habitualmente hasta un máximo de 9 minutos.</p>
+</li>
+<li class="">
+<p><strong>Asignación de Memoria y CPU:</strong> Al configurar la función, se asigna una cuota de memoria RAM (habitualmente desde 128 MB hasta varios gigabytes); la capacidad de procesamiento de CPU (GHz) se escala de forma directamente proporcional al tamaño de memoria seleccionado.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=seguridad-permisos-y-observabilidad>Seguridad, Permisos y Observabilidad<a href=#seguridad-permisos-y-observabilidad class=hash-link aria-label="Enlace directo al Seguridad, Permisos y Observabilidad" title="Enlace directo al Seguridad, Permisos y Observabilidad" translate=no>​</a></h4>
+<ul>
+<li class="">
+<p><strong>Autenticación con IAM:</strong> El acceso a la función se controla mediante Cloud IAM. Puede configurarse para acceso anónimo o público (<code>Allow unauthenticated invocations</code>), o bien exigir tokens de identidad asignando el rol <code>roles/cloudfunctions.invoker</code> a usuarios, cuentas de servicio o recursos autorizados.</p>
+</li>
+<li class="">
+<p><strong>Monitoreo y Registros:</strong> Cada ejecución envía métricas automáticamente (tiempo de ejecución, latencias, fallos y número de invocaciones) a <strong>Cloud Monitoring</strong>, y salidas estándar (<code>stdout</code>/<code>stderr</code>) a <strong>Cloud Logging</strong>, facilitando la depuración y auditoría sin configuraciones complejas.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=esquema-de-costos>Esquema de Costos<a href=#esquema-de-costos class=hash-link aria-label="Enlace directo al Esquema de Costos" title="Enlace directo al Esquema de Costos" translate=no>​</a></h4>
+<p>Cloud Functions opera bajo el esquema de <strong>pago por uso (<em>pay-as-you-go</em>)</strong>:</p>
+<ul>
+<li class="">Se cobra por el número de invocaciones, la memoria consumida (<strong>GB-segundos</strong>) y la capacidad de procesador utilizada (<strong>GHz-segundos</strong>) calculados exclusivamente durante el tiempo de ejecución.</li>
+<li class="">Incluye un nivel gratuito mensual dentro del programa <em>Always Free</em> de GCP (que abarca hasta 2 millones de invocaciones y 5 GB de tráfico saliente al mes).</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=azure-functions><strong>Azure Functions</strong><a href=#azure-functions class=hash-link aria-label="Enlace directo al azure-functions" title="Enlace directo al azure-functions" translate=no>​</a></h2>
+<p><img decoding=async loading=lazy src=/informatica/assets/images/azure_functions-9e9d3ec53026951e92fc7f8f1966ec20.jpg width=1920 height=1041 class=img_ev3q /></p>
+<p><strong>Azure Functions</strong> es el servicio de cómputo <strong>serverless</strong> (<em>Function as a Service</em> o FaaS) de Microsoft Azure diseñado para acelerar el desarrollo permitiendo ejecutar pequeños fragmentos de código o lógica de negocio en la nube sin la necesidad de aprovisionar ni administrar infraestructura o máquinas virtuales.</p>
+<p>Su funcionamiento se basa en un modelo <strong>orientado a eventos</strong> (<em>event-driven</em>), compuesto por los siguientes pilares técnicos fundamentales:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=el-núcleo-de-ejecución>El Núcleo de Ejecución<a href=#el-núcleo-de-ejecución class=hash-link aria-label="Enlace directo al El Núcleo de Ejecución" title="Enlace directo al El Núcleo de Ejecución" translate=no>​</a></h4>
+<p><strong>Desencadenadores (<em>Triggers</em>) y Enlaces (<em>Bindings</em>)</strong></p>
+<p>A diferencia de otros entornos de funciones, Azure Functions simplifica la conectividad mediante dos conceptos clave que evitan tener que programar código repetitivo de conexión a servicios externos:</p>
+<ul>
+<li class="">
+<p><strong>Desencadenadores (<em>Triggers</em>):</strong> Definen <strong>cómo</strong> se invoca una función. Toda función de Azure debe tener exactamente un desencadenador. Cuando el evento ocurre, el proveedor carga el código en un entorno de ejecución adecuado, procesa el payload y libera los recursos. Algunos ejemplos comunes incluyen:</p>
+<ul>
+<li class=""><strong>HTTP Trigger:</strong> Invocación directa mediante una solicitud web / URL estándar (APIs REST).</li>
+<li class=""><strong>Timer Trigger:</strong> Ejecución programada periódicamente según un cronómetro o expresión horaria.</li>
+<li class=""><strong>Blob Storage Trigger:</strong> Se dispara cuando un archivo se carga, modifica o elimina en un contenedor de almacenamiento.</li>
+<li class=""><strong>Queue y Service Bus Triggers:</strong> Se activa cuando llega un mensaje nuevo a una cola de almacenamiento o tópico de mensajería empresarial.</li>
+<li class=""><strong>Event Grid / Cosmos DB Triggers:</strong> Respuestas reactivas a cambios en bases de datos o eventos del sistema en la nube.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Enlaces (<em>Bindings</em>):</strong> Permiten conectar de forma declarativa otros recursos de datos a la función sin escribir código de autenticación o clientes SDK.</p>
+<ul>
+<li class=""><strong>Input Bindings:</strong> Proporcionan datos de entrada directamente como parámetros de la función (por ejemplo, leer un documento de Cosmos DB).</li>
+<li class=""><strong>Output Bindings:</strong> Permiten enviar el resultado de la función a un destino (como insertar un registro en una base de datos o enviar un mensaje a una cola) simplemente devolviendo el valor.</li>
+<li class="">Ambos se configuran habitualmente en un archivo declarativo (<code>function.json</code>) indicando la dirección del flujo (<code>in</code>, <code>out</code> o <code>inout</code>).</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=estructura-de-la-aplicación-function-app>Estructura de la Aplicación (<em>Function App</em>)<a href=#estructura-de-la-aplicación-function-app class=hash-link aria-label="Enlace directo al estructura-de-la-aplicación-function-app" title="Enlace directo al estructura-de-la-aplicación-function-app" translate=no>​</a></h4>
+<p>En Azure, las funciones no existen de forma aislada; se agrupan dentro de un contenedor lógico llamado <strong>Function App</strong>:</p>
+<ul>
+<li class="">La <em>Function App</em> representa la unidad de implementación, gestión y escalabilidad.</li>
+<li class="">Todas las funciones dentro de una misma <em>Function App</em> comparten la misma configuración de red, variables de entorno, autenticación integrada (con Azure AD / OAuth) y la versión de ejecución del lenguaje (<em>runtime</em>).</li>
+<li class="">Es compatible con múltiples lenguajes: <strong>C#, F#, JavaScript, TypeScript, Python, PowerShell y Java</strong>.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=modelos-de-alojamiento-y-facturación>Modelos de Alojamiento y Facturación<a href=#modelos-de-alojamiento-y-facturación class=hash-link aria-label="Enlace directo al Modelos de Alojamiento y Facturación" title="Enlace directo al Modelos de Alojamiento y Facturación" translate=no>​</a></h4>
+<p>Azure Functions puede ejecutarse bajo diferentes esquemas según el nivel de control y costo requerido:</p>
+<ul>
+<li class=""><strong>Plan de Consumo (<em>Consumption Plan</em> - Serverless puro):</strong>
+<ul>
+<li class="">Azure aprovisiona y retira recursos dinámicamente según la demanda.</li>
+<li class=""><strong>Escala a cero (<em>Scale to zero</em>):</strong> Si no hay eventos, no hay instancias corriendo y el costo es cero.</li>
+<li class=""><strong>Pago por uso:</strong> Se factura exclusivamente por el número de ejecuciones y los segundos/recursos de memoria consumidos durante la ejecución activa.</li>
+<li class="">Incluye un nivel gratuito mensual (por ejemplo, el primer millón de ejecuciones al mes).</li>
+</ul>
+</li>
+<li class=""><strong>Plan App Service / Planes Dedicados:</strong> Permite ejecutar las funciones en máquinas virtuales dedicadas preasignadas. Es útil cuando se requiere cómputo continuo sin límites de tiempo de ejecución o para evitar arranques en frío.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=flujos-con-estado-azure-durable-functions>Flujos con Estado: Azure Durable Functions<a href=#flujos-con-estado-azure-durable-functions class=hash-link aria-label="Enlace directo al Flujos con Estado: Azure Durable Functions" title="Enlace directo al Flujos con Estado: Azure Durable Functions" translate=no>​</a></h4>
+<p>Por defecto, las funciones serverless son <strong>sin estado (<em>stateless</em>)</strong> y efímeras. Sin embargo, cuando se requieren coordinar procesos complejos o flujos de trabajo de negocio, Azure Functions ofrece una extensión especializada llamada <strong>Durable Functions</strong>:</p>
+<ul>
+<li class="">Permite escribir flujos de trabajo con estado de manera programática (mediante código en C#, JavaScript, Python, etc.) sin necesidad de gestionar manualmente la persistencia en bases de datos.</li>
+<li class="">Gestiona puntos de control (<em>checkpoints</em>) y reintentos ante fallas automáticamente utilizando un motor de abastecimiento de eventos (<em>event sourcing</em>).</li>
+<li class="">Admite patrones de arquitectura distribuida avanzados:<!-- -->
+<ul>
+<li class=""><strong>Encadenamiento de funciones (<em>Function Chaining</em>):</strong> La salida de una función es la entrada directa de la siguiente en secuencia.</li>
+<li class=""><strong>Distribución en abanico (<em>Fan-Out / Fan-In</em>):</strong> Ejecutar múltiples funciones en paralelo y esperar a que todas terminen para consolidar el resultado.</li>
+<li class=""><strong>APIs HTTP asíncronas:</strong> Exponer operaciones de larga duración que devuelven un endpoint para consultar el estado del proceso.</li>
+<li class=""><strong>Interacción humana:</strong> Pausar el flujo hasta recibir una confirmación o aprobación externa (ej. un correo o webhook de un gerente) con control de expiración (<em>timeouts</em>).</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=diferencia-clave-azure-functions-vs-azure-logic-apps>Diferencia Clave: Azure Functions vs. Azure Logic Apps<a href=#diferencia-clave-azure-functions-vs-azure-logic-apps class=hash-link aria-label="Enlace directo al Diferencia Clave: Azure Functions vs. Azure Logic Apps" title="Enlace directo al Diferencia Clave: Azure Functions vs. Azure Logic Apps" translate=no>​</a></h4>
+<p>Dentro del ecosistema serverless de Azure, a menudo se compara con <strong>Logic Apps</strong>:</p>
+<ul>
+<li class=""><strong>Azure Functions:</strong> Enfoque <em>Code-first</em> (imperativo). Diseñado para desarrolladores que necesitan ejecutar algoritmos personalizados, parsing de datos complejo o microservicios ligeros utilizando código tradicional.</li>
+<li class=""><strong>Azure Logic Apps:</strong> Enfoque <em>Designer-first</em> (declarativo, no-code/low-code). Diseñado para orquestar y automatizar flujos de trabajo empresariales y procesos de negocio conectando múltiples servicios mediante una interfaz visual y conectores preconstruidos.</li>
+</ul>
+<p>⚡ Si te interesa, podemos profundizar en cómo configurar un archivo <code>function.json</code> con triggers y bindings de almacenamiento o en cómo implementar un patrón de <em>Fan-Out/Fan-In</em> con Durable Functions.</div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Página del documento"><a class="pagination-nav__link pagination-nav__link--prev" href=/informatica/docs/cloud/saas><div class=pagination-nav__sublabel>Anterior</div><div class=pagination-nav__label>📄 SaaS</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/informatica/docs/modelamiento><div class=pagination-nav__sublabel>Siguiente</div><div class=pagination-nav__label>📁 Modelamiento</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#serverless-como-servicio class="table-of-contents__link toc-highlight"><strong>Serverless como servicio</strong></a><ul><li><a href=#características-principales class="table-of-contents__link toc-highlight">Características principales</a><li><a href=#componentes class="table-of-contents__link toc-highlight">Componentes</a><li><a href=#límites-y-aspectos-a-considerar class="table-of-contents__link toc-highlight">Límites y Aspectos a Considerar</a></ul><li><a href=#gestión-de-seguridad class="table-of-contents__link toc-highlight"><strong>Gestión de seguridad</strong></a><li><a href=#aspectos-de-rendimiento class="table-of-contents__link toc-highlight"><strong>Aspectos de rendimiento</strong></a><li><a href=#aws-lamba-sobre-ec2 class="table-of-contents__link toc-highlight"><strong>AWS Lamba sobre EC2</strong></a><ul><li><a href=#resumen-comparativo class="table-of-contents__link toc-highlight">Resumen Comparativo</a><li><a href=#cuándo-sigue-siendo-preferible-ec2 class="table-of-contents__link toc-highlight">¿Cuándo sigue siendo preferible EC2?</a></ul><li><a href=#comparativa-en-cloud class="table-of-contents__link toc-highlight"><strong>Comparativa en cloud</strong></a><ul><li><a href=#tabla-comparativa class="table-of-contents__link toc-highlight">Tabla comparativa</a><li><a href=#fortalezas-clave class="table-of-contents__link toc-highlight">Fortalezas clave</a></ul><li><a href=#costos-comparados class="table-of-contents__link toc-highlight"><strong>Costos comparados</strong></a><ul><li><a href=#modelo-de-facturación class="table-of-contents__link toc-highlight">Modelo de Facturación</a><li><a href=#comparativa-del-nivel-gratuito class="table-of-contents__link toc-highlight">Comparativa del Nivel Gratuito</a><li><a href=#costos-de-invocación class="table-of-contents__link toc-highlight">Costos de Invocación</a><li><a href=#costos-asociados class="table-of-contents__link toc-highlight">Costos Asociados</a><li><a href=#tabla-resumen class="table-of-contents__link toc-highlight">Tabla Resumen</a></ul><li><a href=#aws-lambda class="table-of-contents__link toc-highlight"><strong>AWS Lambda</strong></a><li><a href=#cloud-functions class="table-of-contents__link toc-highlight"><strong>Cloud Functions</strong></a><li><a href=#azure-functions class="table-of-contents__link toc-highlight"><strong>Azure Functions</strong></a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Otros cursos de la serie</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://patricioaraneda.cl/informatica/ target=_blank rel="noopener noreferrer" class=footer__link-item>Ingeniería Informática<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://patricioaraneda.cl/python/ target=_blank rel="noopener noreferrer" class=footer__link-item>Programación en Python<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://patricioaraneda.cl/bioestadistica/ target=_blank rel="noopener noreferrer" class=footer__link-item>Bioestadística<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://patricioaraneda.cl/ciencia-de-datos/ target=_blank rel="noopener noreferrer" class=footer__link-item>Ciencia de Datos<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://patricioaraneda.cl/sql/ target=_blank rel="noopener noreferrer" class=footer__link-item>Análisis con SQL<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://patricioaraneda.cl/inteligencia-artificial/ target=_blank rel="noopener noreferrer" class=footer__link-item>Inteligencia Artificial<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Conecta</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://patricioaraneda.cl target=_blank rel="noopener noreferrer" class=footer__link-item>Website<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://www.linkedin.com/in/patricioaraneda target=_blank rel="noopener noreferrer" class=footer__link-item>Linkedin<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://wa.me/56978872845 target=_blank rel="noopener noreferrer" class=footer__link-item>Whatsapp<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Más</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://github.com/paranedagarcia target=_blank rel="noopener noreferrer" class=footer__link-item>GitHub<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://orcid.org/0000-0001-9677-5959 target=_blank rel="noopener noreferrer" class=footer__link-item>ORCID<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=mailto:paraneda@ug.uchile.cl target=_blank rel="noopener noreferrer" class=footer__link-item>Correo<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Licencia</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es target=_blank rel="noopener noreferrer" class=footer__link-item>CC BY-NC-SA 4.0 – Solo para uso docente y académico. No olvides citar la fuente y respetar la licencia. Deja una estrella en GitHub si te gustó el curso. ¡Gracias!<svg width=13.5 height=13.5 aria-label="(se abre en una nueva pestaña)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>Copyright © 2026 Patricio Araneda G. | Manual de Informática, Built with <a href=https://docusaurus.io/>Docusaurus</a>. <br/></div></div></div></footer></div></body>

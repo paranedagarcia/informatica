@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkinformatica=self.webpackChunkinformatica||[]).push([["8304"],{36883(e,a,c){c.d(a,{createInfoServices:()=>i.v});var i=c(66744);c(80184)}}]);

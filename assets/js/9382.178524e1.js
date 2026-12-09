@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkinformatica=self.webpackChunkinformatica||[]).push([["9382"],{60293(e,a,c){c.d(a,{createEventModelingServices:()=>i.g});var i=c(46988);c(80184)}}]);
