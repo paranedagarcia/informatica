@@ -1,5 +1,5 @@
 ---
-id: colecciones
+id: coleccion
 title: "Colecciones"
 sidebar_label: "📄 Colecciones"
 description: "Colecciones"
