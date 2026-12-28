@@ -1,8 +1,8 @@
 ---
 id: hash
 title: "Hash"
-sidebar_label: "📄 Hash table"
-description: "Hash table en estructura de datos"
+sidebar_label: "📄 Diccionarios"
+description: "Diccionarios (Hash table) en estructura de datos"
 ---
 import YouTubeVideo from '@site/src/components/YouTubeVideo';
 

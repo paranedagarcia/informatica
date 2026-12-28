@@ -1,5 +1,5 @@
 ---
-id: grafo
+id: grafos
 title: "Grafos"
 sidebar_label: "📄 Grafos"
 description: "Grafos de búsqueda"

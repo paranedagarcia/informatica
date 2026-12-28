@@ -12,7 +12,10 @@ Las **estructuras de datos** son formas específicas de organizar, almacenar y r
 
 En ciencias de la computación también se utiliza el concepto de **Tipo de Dato Abstracto (ADT, *Abstract Data Type*)** para definir un modelo lógico de organización (como una pila, una cola o un mapa) separado de los detalles de su implementación interna. La forma en que se implementa una estructura de datos determina directamente la **complejidad computacional** —es decir, el tiempo de ejecución y la cantidad de memoria RAM que consumen las operaciones de un algoritmo cuando el volumen de datos crece.
 
-
+:::info
+Te recomiendo ver este video.
+<YouTubeVideo id="9ifwAPFxpu0" title="Las estructuras de datos" />
+:::
 
 ### Clasificación Principal
 
@@ -79,7 +82,7 @@ Veamos cómo la elección entre **`list`**, **`dict`** y **`heapq`** transforma 
 
 
 
-### 1. Caso A: Conteo de frecuencias y búsqueda (`list` vs. `dict`)
+### Caso A: Conteo de frecuencias y búsqueda (`list` vs. `dict`)
 
 Imagina que debes **contar cuántas veces aparece cada palabra** en un texto largo (como *El Quijote*).
 
@@ -116,7 +119,7 @@ def contar_con_diccionario(palabras):
 
 ---
 
-### 2. Caso B: Cola de prioridad / Obtener el menor elemento repetidamente (`list` vs. `heapq`)
+### Caso B: Cola de prioridad / Obtener el menor elemento repetidamente (`list` vs. `heapq`)
 
 Ahora imagina que administras **tareas con prioridad** (donde el número menor significa mayor urgencia) o buscas los **$k$ elementos menores**, y constantemente insertas tareas nuevas y extraes la más urgente.
 

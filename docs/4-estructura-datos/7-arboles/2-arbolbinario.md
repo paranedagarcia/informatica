@@ -1,6 +1,6 @@
 ---
-id: arbol
-title: "Arboles"
+id: arbol-binario
+title: "Arbol binario"
 sidebar_label: "📄 Árbol binario"
 description: "Árbol binario de búsqueda"
 ---
