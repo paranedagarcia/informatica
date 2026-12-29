@@ -6,7 +6,7 @@ description: "Estructura de datos en problemas informáticos."
 ---
 import YouTubeVideo from '@site/src/components/YouTubeVideo';
 
-## **Introducción a la estructura de datos**
+## **Introducción**
 
 Las **estructuras de datos** son formas específicas de organizar, almacenar y relacionar conjuntos de datos en la memoria del computador para poder acceder a ellos, modificarlos y procesarlos de manera eficiente. 
 
@@ -18,6 +18,198 @@ En ciencias de la computación también se utiliza el concepto de **Tipo de Dato
 Te recomiendo ver este video.
 <YouTubeVideo id="9ifwAPFxpu0" title="Las estructuras de datos" />
 :::
+
+### Por qué importa
+
+En términos sencillos, elegir la **estructura de datos** adecuada al resolver un problema informático es como elegir el contenedor correcto antes de organizar un almacén: si guardas herramientas en cajas apiladas sin etiquetas, encontrar una en particular te tomará mucho tiempo; si las organizas en casilleros numerados o en un índice alfabético, la encuentras de inmediato. En computación, un **algoritmo** es la secuencia de pasos para resolver un problema, mientras que una **estructura de datos** es la forma de organizar la información para que las operaciones que ese algoritmo necesita sean rápidas.
+
+La elección de la estructura de datos es determinante al afrontar cualquier problema por cuatro razones fundamentales:
+
+
+#### 1. Define la eficiencia temporal y hace viables soluciones a gran escala
+No existe una «súper estructura de datos» que haga rápidas todas las operaciones; cada una está diseñada para acelerar un conjunto reducido de operaciones específicas. Mientras algunos algoritmos pueden ser rápidos sin estructuras sofisticadas, en muchos problemas elegir la estructura correcta ofrece una mejora drástica de velocidad y evita que un programa tarde tiempos imprácticos —o incluso miles de años— cuando crece el volumen de datos:
+
+* **Evitar búsquedas lineales costosas:** Las **tablas hash** permiten localizar elementos específicos o verificar pertenencia en tiempo promedio constante $O(1)$. En problemas de comparación masiva (como detectar duplicados entre $100.000$ elementos en el problema *Unique Snowflakes*), reemplazar comparaciones por pares de orden $O(n^2)$ por una tabla hash reduce la ejecución a un tiempo lineal esperado $O(n)$, completándose en unos pocos segundos. Sin embargo, si el problema exige encontrar el elemento mínimo, una tabla hash no aporta ventaja alguna sobre un arreglo común.
+
+* **Acelerar algoritmos existentes:** A menudo se parte de un algoritmo funcional y una estructura especializada lo potencia. Por ejemplo, el algoritmo de **Dijkstra** dedica gran parte de su ejecución a buscar el siguiente nodo con menor distancia; al apoyarse en un **Min-Heap** (que encuentra y extrae el mínimo en $O(\log n)$), su rendimiento mejora notablemente.
+
+* **Superar implementaciones ingenuas en colas de prioridad:** En pruebas empíricas comparando implementaciones de colas de prioridad, un **Heap** mantiene un costo promedio logarítmico $O(\log N)$ (al duplicar $N$, el tiempo solo aumenta cerca de $0,8\text{ ns}$), mientras que usar un arreglo fijo, una lista enlazada o una lista estándar de Python hace que el costo crezca de forma lineal con $N$.
+
+* **Evitar sobrecargas innecesarias:** En problemas de grafos donde solo importa saber si dos elementos pertenecen al mismo grupo o comunidad (operaciones *Union* y *Find*), la estructura **Union-Find** acelera la solución frente a usar listas de adyacencia y búsquedas completas en grafos, que resultarían excesivas y demasiado lentas.
+
+
+
+#### 2. Determina el equilibrio entre tiempo y memoria (*Space/Time Trade-off*)
+Al diseñar software, casi siempre existe un compromiso entre la velocidad de ejecución y la cantidad de memoria consumida: se puede acelerar un algoritmo utilizando memoria adicional, o ahorrar memoria aceptando ejecuciones más lentas. Aunque la memoria actual es económica en computadoras de escritorio, este equilibrio sigue siendo crítico en dispositivos pequeños o sistemas con recursos limitados.
+
+Un ejemplo clásico de este compromiso se observa al comparar **arreglos** frente a **estructuras simplemente enlazadas**:
+
+| Criterio | Arreglo (Bloque contiguo) | Estructura Simplemente Enlazada |
+| :--- | :--- | :--- |
+| **Acceso y reemplazo por posición** | $O(1)$ en el mejor y peor caso. | Lineal $O(n)$ (excepto el primer elemento). |
+| **Inserción / eliminación en medio** | $O(n)$ promedio (requiere desplazar datos). | Lineal $O(n)$ para ubicar la posición (solo es constante en el primer elemento). |
+| **Costo de redimensionar** | $O(n)$ en tiempo y memoria (copiar todo a un bloque nuevo). | Constante $O(1)$ en tiempo y memoria en cada inserción o eliminación. |
+| **Uso y desperdicio de memoria** | Puede quedar espacio físico reservado sin usar. | No desperdicia celdas vacías (tamaño físico = lógico), pero consume $n$ celdas extra para punteros (y $2n$ si es doblemente enlazada). |
+
+
+
+#### 3. Permite modelar el dominio y controlar la complejidad del problema
+Los problemas reales suelen ser demasiado complejos para resolverse cómodamente solo con tipos de datos primitivos del lenguaje. El uso de **estructuras de datos** y **Tipos Abstractos de Datos (ADT)** permite crear abstracciones y modelos fieles del dominio del problema, ayudando al desarrollador a concentrarse en la visión general sin perderse en detalles de bajo nivel:
+
+* Si los datos tienen una relación **secuencial** o de acceso restringido, se modelan con listas, pilas (LIFO) o colas (FIFO).
+
+* Si existe una **jerarquía** de dependencia (relación padre-hijo), se modelan mediante **árboles**.
+
+* Si se requieren **conexiones arbitrarias o redes** (como rutas más cortas o relaciones sociales), los **grafos** generalizan lo que un árbol no puede representar.
+
+
+
+#### 4. Condiciona qué algoritmos pueden aplicarse
+Muchos algoritmos eficientes exigen que los datos estén organizados de una forma específica para funcionar. Por ejemplo, la **búsqueda binaria** requiere un arreglo o lista ordenada para lograr un rendimiento $O(\log n)$ en el peor caso, y el algoritmo **Heapsort** alcanza una complejidad de $O(n \log n)$ apoyándose en las propiedades de inserción y extracción de un montículo. Incluso en las estructuras integradas de Python, como `list`, los diseñadores analizaron qué operaciones eran más frecuentes para optimizarlas, sacrificando el rendimiento de operaciones menos comunes cuando era necesario. Asimismo, técnicas como el **redimensionamiento geométrico** permiten que estructuras basadas en arreglos y tablas hash mantengan inserciones en tiempo amortizado $O(1)$.
+
+
+
+#### Resumen práctico para decidir ante un problema
+
+| Si la operación crítica de tu problema es... | Estructura recomendada | Complejidad clave |
+| :--- | :--- | :--- |
+| Acceder rápido por posición o índice conocido | **Arreglo / Lista** | $O(1)$ en acceso y reemplazo. |
+| Buscar rápidamente por clave o verificar pertenencia | **Tabla Hash / Diccionario** | $O(1)$ promedio en búsqueda e inserción. |
+| Obtener o extraer repetidamente el mínimo o máximo | **Montículo (*Heap*)** | $O(\log n)$ en inserción y extracción. |
+| Realizar consultas rápidas de rangos sobre datos | **Árbol de Segmentos** | Acelera consultas de rango específicas. |
+| Mantener grupos equivalentes y unir conjuntos en grafos | **Union-Find** | Optimiza operaciones *Union* y *Find*. |
+| Insertar y retirar elementos solo por el inicio sin desplazar | **Lista Enlazada** | $O(1)$ al inicio y sin desperdicio de capacidad. |
+
+
+
+
+### 🖥️ Comparativa de ejecución
+
+Se compara en Python un mismo problema (como detectar duplicados o gestionar una cola de prioridad) resuelto con una lista simple frente a una tabla hash o un heap, midiendo y graficando la diferencia real de tiempos.
+
+<center>
+<figure>
+![](img/comparacion_tiempos.png)
+<figcaption>Muestra cómo divergen estas curvas de tiempo real al aumentar $N$.</figcaption>
+</figure>
+</center>
+
+Al escalar el tamaño de entrada de $500$ a $8.000$ elementos en Python, **la tabla hash (`set`) fue $1.456\times$ más rápida que una lista simple en la detección de duplicados** ($0,99\text{ ms}$ frente a $1.436,5\text{ ms}$), y **el montículo binario (`heapq`) fue $214\times$ más rápido que una lista en la gestión de una cola de prioridad** ($3,11\text{ ms}$ frente a $665,6\text{ ms}$).
+
+
+#### Caso 1: Detección de duplicados — Lista $O(n^2)$ vs. Tabla Hash (`set`) $O(n)$
+
+En términos sencillos, buscar duplicados comparando cada elemento con todos los demás es como pedirle a cada persona en una sala que salude y compare su nombre con el de todas las demás personas; en cambio, usar una tabla hash es como tener un registro alfabético en la entrada donde verificas en un instante si el nombre ya fue anotado.
+
+Técnicamente, en el peor caso (cuando no hay duplicados), la comparación por pares realiza exactamente $\frac{n(n-1)}{2}$ comparaciones, lo que corresponde a una complejidad cuadrática $O(n^2)$:
+
+$$
+T_{\text{pares}}(n) = \frac{n(n-1)}{2} = \frac{n^2 - n}{2} \in O(n^2)
+$$
+
+* **$n$**: Cantidad total de elementos en la colección.
+* **$n - 1$**: Número de elementos restantes contra los que se compara cada elemento (dividido entre $2$ para no contar dos veces el mismo par).
+
+En contraste, una **tabla hash** utiliza una función hash para mapear cada elemento a una cubeta (*bucket*) dentro de un arreglo, logrando búsquedas e inserciones en tiempo esperado constante y reduciendo el problema completo a tiempo lineal $O(n)$.
+
+```python
+import time
+import random
+
+def tiene_duplicados_lista(datos):
+    """Comparación por pares sobre lista simple: O(n^2)."""
+    n = len(datos)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if datos[i] == datos[j]:
+                return True
+    return False
+
+def tiene_duplicados_hash(datos):
+    """Búsqueda por pertenencia mediante tabla hash (set): O(n) esperado."""
+    vistos = set()
+    for x in datos:
+        if x in vistos:
+            return True
+        vistos.add(x)
+    return False
+
+# Prueba con N = 8.000 elementos únicos (peor caso)
+datos = list(range(8000))
+random.shuffle(datos)
+
+t0 = time.perf_counter()
+tiene_duplicados_lista(datos)
+print(f"Lista O(n^2): {(time.perf_counter() - t0) * 1000:.2f} ms")
+
+t0 = time.perf_counter()
+tiene_duplicados_hash(datos)
+print(f"Hash  O(n):   {(time.perf_counter() - t0) * 1000:.2f} ms")
+```
+
+
+
+#### Caso 2: Cola de prioridad — Lista $O(n)$ vs. Min-Heap $O(\log n)$
+
+Si administras una sala de urgencias con una lista desordenada, anotar a un paciente nuevo es inmediato ($O(1)$), pero cada vez que llamas al caso más urgente tienes que recorrer toda la lista para encontrarlo ($O(n)$). Con un **Min-Heap**, los pacientes se mantienen parcialmente ordenados en forma de árbol dentro de un arreglo, de modo que el más prioritario siempre está en la raíz y reordenar tras extraerlo toma pocos pasos.
+
+Desde el punto de vista algorítmico, las implementaciones basadas en listas simples escalan de forma lineal $O(N)$ por operación en promedio. Por el contrario, un **montículo binario (*Binary Heap*)** —implementado en Python con `heapq` sobre una lista interna— garantiza que tanto insertar (`enqueue`) como extraer el mínimo (`dequeue`) se ejecuten en $O(\log n)$. Para $N$ inserciones seguidas de $N$ extracciones, el costo total pasa de $O(n^2)$ a $O(n \log n)$.
+
+```python
+import heapq
+import random
+import time
+
+def cola_prioridad_lista(elementos):
+    """Inserción O(1) y extracción del mínimo O(n) -> O(n^2) total."""
+    cola = []
+    for x in elementos:
+        cola.append(x)
+    extraidos = []
+    while cola:
+        minimo = min(cola)      # Recorre toda la lista: O(n)
+        cola.remove(minimo)     # Desplaza elementos: O(n)
+        extraidos.append(minimo)
+    return extraidos
+
+def cola_prioridad_heap(elementos):
+    """Min-Heap mediante heapq: O(log n) por operación -> O(n log n) total."""
+    heap = []
+    for x in elementos:
+        heapq.heappush(heap, x) # Flota hacia arriba: O(log n)
+    extraidos = []
+    while heap:
+        extraidos.append(heapq.heappop(heap)) # Hunde la raíz: O(log n)
+    return extraidos
+
+datos_pq = [random.randint(1, 100000) for _ in range(8000)]
+
+t0 = time.perf_counter()
+cola_prioridad_lista(datos_pq)
+print(f"Lista (O(n)/op.):   {(time.perf_counter() - t0) * 1000:.2f} ms")
+
+t0 = time.perf_counter()
+cola_prioridad_heap(datos_pq)
+print(f"Min-Heap (O(log n)): {(time.perf_counter() - t0) * 1000:.2f} ms")
+```
+
+
+
+#### Resultados empíricos medidos en Python
+
+La siguiente tabla resume los tiempos reales obtenidos en la ejecución de ambos experimentos (en milisegundos):
+
+| Tamaño ($N$) | Duplicados: Lista $O(n^2)$ | Duplicados: Tabla Hash $O(n)$ | Cola Prioridad: Lista $O(n)/\text{op.}$ | Cola Prioridad: Min-Heap $O(\log n)/\text{op.}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| **500** | $6,21\text{ ms}$ | $0,07\text{ ms}$ | $3,01\text{ ms}$ | $0,21\text{ ms}$ |
+| **1.000** | $26,04\text{ ms}$ | $0,08\text{ ms}$ | $11,48\text{ ms}$ | $0,34\text{ ms}$ |
+| **2.000** | $101,29\text{ ms}$ | $0,38\text{ ms}$ | $44,10\text{ ms}$ | $0,69\text{ ms}$ |
+| **4.000** | $352,45\text{ ms}$ | $0,42\text{ ms}$ | $170,99\text{ ms}$ | $1,46\text{ ms}$ |
+| **8.000** | **$1.436,47\text{ ms}$** | **$0,99\text{ ms}$** | **$665,59\text{ ms}$** | **$3,11\text{ ms}$** |
+
+Al duplicar $N$ de $4.000$ a $8.000$, el tiempo de la lista en ambos problemas se cuadruplica ($\approx 4\times$), reflejando el comportamiento cuadrático, mientras que la tabla hash y el Min-Heap permanecen prácticamente planos en la escala de milisegundos.
+
+
 
 ### Clasificación Principal
 
@@ -109,6 +301,64 @@ Están diseñadas para procesar volúmenes masivos de datos bajo restricciones e
 3. **Compromiso Espacio-Tiempo (*Space/Time Tradeoff*):** Las estructuras de datos permiten intercambiar memoria RAM por velocidad de ejecución. Un ejemplo clásico es la técnica de ***memoization***, donde se usa un diccionario para almacenar resultados de subproblemas ya resueltos y evitar recalcularlos en algoritmos recursivos.
 
 
+El siguiente diagrama sintetiza la taxonomía completa de las estructuras de datos:
+
+
+```mermaid
+flowchart LR
+    Root["<b>Estructuras <br/>de Datos</b>"]
+
+    Root --> Linear["<b>1.Lineales y Secuenciales</b>"]
+    Root --> Assoc["<b>2. Asociativas y de Unicidad</b>"]
+    Root --> Hier["<b>3. Jerárquicas</b>"]
+    Root --> NonLin["<b>4. No Lineales</b>"]
+
+    Linear --> static["Estáticas"]
+    Linear --> dinam["Dinámicas"]
+    Linear --> acceso["Acceso"]
+
+    static --> arreglos["Arreglos y Vectores"]
+
+    dinam --> listas["<b>Listas*</b>"]
+
+    listas --> listen["Enlazadas simple"]
+    listas --> listdob["Doblemente enlazada"]
+    listas --> listcir["Circulares "]
+
+    acceso --> pilas["<b>Pilas (Stacks)*</b>"]
+    acceso --> colas["<b>Colas*</b>"]
+
+    Assoc --> hash["Tablas Hash"]
+    Assoc --> dicc["Diccionarios"]
+    Assoc --> sets["Conjuntos (sets)"]
+    Assoc --> union["Union-Find"]
+
+    
+    Hier --> heapd["Montículos (Heaps)"]
+    Hier --> trees["<b>Árboles*</b>"]
+
+    trees --> bin["Binarios"]
+    trees --> bst["Búsqueda Binaria"]
+    trees --> avl["Balanceados (AVL)"]
+    trees --> seg["Segmentos"]
+
+    NonLin --> grafos["<b>Grafos*</b>"]
+
+
+    grafos --> gpond["Ponderados"]
+    grafos --> gdir["Dirigidos"]
+    grafos --> gnodir["No Dirigidos"]
+
+    classDef rootStyle fill:#eef2ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b
+    classDef catStyle fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,color:#0f172a
+
+
+    class Root rootStyle
+    class Linear,Assoc,Hier,NonLin catStyle
+
+```
+
+
 ## **Ejemplos**
 
 
@@ -116,7 +366,8 @@ Veamos cómo la elección entre **`list`**, **`dict`** y **`heapq`** transforma 
 
 
 
-### Caso A: Conteo de frecuencias y búsqueda (`list` vs. `dict`)
+### Caso A: Conteo de frecuencias 
+**y búsqueda (`list` vs. `dict`)**
 
 Imagina que debes **contar cuántas veces aparece cada palabra** en un texto largo (como *El Quijote*).
 
@@ -153,7 +404,8 @@ def contar_con_diccionario(palabras):
 
 ---
 
-### Caso B: Cola de prioridad / Obtener el menor elemento repetidamente (`list` vs. `heapq`)
+### Caso B: Cola de prioridad
+**Obtener el menor elemento repetidamente (`list` vs. `heapq`)**
 
 Ahora imagina que administras **tareas con prioridad** (donde el número menor significa mayor urgencia) o buscas los **$k$ elementos menores**, y constantemente insertas tareas nuevas y extraes la más urgente.
 
@@ -193,87 +445,4 @@ while tareas:
 
 
 
-
-
-El siguiente diagrama **Mermaid** sintetiza la taxonomía completa de las estructuras de datos solicitadas:
-
-```mermaid
-flowchart LR
-    Root["<b>Estructuras de Datos</b><br/>(Estáticas y Dinámicas)"]
-
-    Root --> Linear["<b>1. Lineales y Secuenciales</b>"]
-    Root --> Assoc["<b>2. Asociativas y de Unicidad</b>"]
-    Root --> Hier["<b>3. Jerárquicas</b>"]
-    Root --> NonLin["<b>4. No Lineales</b>"]
-
-    subgraph SG1["Lineales y Secuenciales"]
-        direction TB
-        L_Est["<b>Estáticas / Contiguas</b><br/>• Arreglos / Vectores (1D)<br/>• Tuplas y Cadenas (Inmutables)"]
-        L_Din["<b>Dinámicas (Nodos y Enlaces)</b><br/>• Listas Enlazadas Simples<br/>• Listas Doblemente Enlazadas<br/>• Listas Circulares"]
-        L_Rest["<b>De Acceso Restringido</b><br/>• Pilas / Stacks (LIFO)<br/>• Colas / Queues (FIFO)<br/>• Colas Dobles / Deques<br/>• Colas de Prioridad"]
-    end
-
-    subgraph SG2["Asociativas y de Unicidad"]
-        direction TB
-        A_Set["<b>De Unicidad (Sin duplicados)</b><br/>• Conjuntos / Sets<br/>• Conjuntos Ordenados (Sorted Sets)<br/>• Conjuntos Disjuntos (Union-Find)"]
-        A_Map["<b>Asociativas (Clave - Valor)</b><br/>• Diccionarios / Mapas / Tablas de Símbolos<br/>• Diccionarios Ordenados (TreeMap)"]
-        A_Hash["<b>Implementación Base</b><br/>• Tablas Hash<br/>(Encadenamiento y Direccionamiento Abierto)"]
-    end
-
-    subgraph SG3["Jerárquicas"]
-        direction LR
-        H_Gen["<b>Árboles Generales</b><br/>• Árboles N-arios"]
-        H_Bin["<b>Árboles Binarios</b>"]
-        H_Heap["<b>Montículos (Heaps)</b><br/>• Max-Heap y Min-Heap"]
-
-        H_bst["Búsqueda (BST)"]
-        H_avl["Balanceados (AVL)"]
-        H_exp["Expresión"]
-        H_seg["Segmentos"]
-
-        H_Bin --> H_bst
-        H_Bin --> H_avl
-        H_Bin --> H_exp
-        H_Bin --> H_seg
-    end
-
-    subgraph SG4["No Lineales"]
-        direction LR
-        NL_Graph["<b>Grafos (Relaciones N:M)</b>"]
-        NL_Est["<b>Estáticas</b><br/>"]
-
-        NL_mat["Matrices (2D)"]
-        NL_mul["Arreglos multidimesionales"]
-
-        NL_Est --> NL_mat
-        NL_Est --> NL_mul
-
-        nl_dir["Dirigidos"]
-        nl_nodir["No Dirigidos"]
-        nl_pon["Ponderados"]
-
-        NL_Graph --> nl_dir
-        NL_Graph --> nl_nodir
-        NL_Graph --> nl_pon
-    end
-
-    Linear --- SG1
-    Assoc --- SG2
-    Hier --- SG3
-    NonLin --- SG4
-
-    classDef rootStyle fill:#eef2ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b
-    classDef catStyle fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,color:#0f172a
-    classDef boxStyle fill:#ffffff,stroke:#cbd5e1,stroke-width:1px,color:#1e293b
-
-    class Root rootStyle
-    class Linear,Assoc,Hier,NonLin catStyle
-    class L_Est,L_Din,L_Rest,A_Set,A_Map,A_Hash,H_Gen,H_Bin,H_Heap,NL_Graph,NL_Mat boxStyle
-```
-
-
-
----
-
-🐍 ¿Te gustaría que desarrollemos ejemplos prácticos en Python (con visualización gráfica de su estructura y complejidad algorítmica) para alguna de estas ramas en particular?
 
