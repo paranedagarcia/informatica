@@ -8,6 +8,10 @@
 .docusaurus
 .cache-loader
 
+.venv/
+.vscode/
+.docusaurus/
+
 # Misc
 /plan
 /programas

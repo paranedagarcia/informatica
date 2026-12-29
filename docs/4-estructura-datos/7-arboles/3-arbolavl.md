@@ -67,7 +67,13 @@ Existen **cuatro escenarios posibles de desequilibrio**, divididos en dos rotaci
 4. **Caso Derecha-Izquierda (*Right-Left*) $\rightarrow$ Rotación Doble Derecha-Izquierda (`rotate_right_left`):**
    Es el caso espejo del anterior: el nodo tiene $FE = -2$, pero su hijo derecho está inclinado hacia la izquierda ($FE_{\text{der}} > 0$). Se resuelve rotando primero a la derecha el hijo derecho y luego a la izquierda el nodo original.
 
-📊 **Visualización gráfica (`avl_rotaciones_estructura.png`):** En tu panel de Studio se ha generado el diagrama con los cuatro escenarios sobre los nodos `10`, `30` y `50`, mostrando el factor de equilibrio antes y después de cada rotación hasta alcanzar el árbol balanceado con `30` en la raíz.
+
+<center>
+<figure>
+![](img/avl_rotaciones_estructura.webp)
+<figcaption>4 rotaciones mantiene el desequilibrio AVL en +-1 y la complejidad en O(log N). Rebalanceo de los cuatro  escenarios críticos sobre los nodos 10, 30 y 50 (FE=altura izq. - altura der.).</figcaption>
+</figure>
+</center>
 
 
 

@@ -6,7 +6,212 @@ description: "Estructura de datos en problemas informáticos."
 ---
 import YouTubeVideo from '@site/src/components/YouTubeVideo';
 
-## **Introducción**
+## **Memoria Ram**
+
+Para entender cómo se conectan la **memoria RAM**, las **direcciones de memoria** y las **estructuras de datos**, imagina que la memoria RAM es una calle gigantesca llena de casilleros numerados (cada casillero guarda un dato).
+
+* **La memoria RAM** es todo el conjunto de casilleros disponibles para tu programa mientras está encendido.
+
+![ram direccion](img/ram_direccion.webp)
+
+* **Las direcciones de memoria** son los números únicos pintados en la puerta de cada casillero. Sirven para que el computador sepa exactamente dónde encontrar o guardar algo sin tener que abrirlos todos uno por uno.
+
+![ram dimension](img/ram_dimension.webp)
+
+* **Las estructuras de datos** son las distintas formas en que decides *organizar* tus cosas en esos casilleros:
+* **Arreglo (Array):** Es como alquilar una fila de casilleros *uno al lado del otro*. Si sabes el número del primero y quieres ir al cuarto, solo caminas tres puertas más allá. Es rapidísimo para llegar, pero difícil si después necesitas agregar más casilleros al final y el vecino ya ocupó el espacio.
+
+* **Estructura Enlazada (Lista Enlazada):** Es como una búsqueda del tesoro. Guardas tu primer dato en un casillero cualquiera y, junto con él, dejas una nota que dice *"el siguiente dato está en el casillero #842"*. Puedes usar casilleros libres en cualquier parte de la calle, pero para llegar al cuarto dato, tienes que ir saltando de pista en pista.
+
+
+
+A nivel de arquitectura computacional, la memoria **RAM** (*Random Access Memory*) puede abstraerse como un enorme arreglo unidimensional de celdas de memoria. Cada celda posee una **dirección de máquina** única (un número binario) que permite al procesador acceder a su contenido.
+
+Una **estructura de datos** (o tipo de dato concreto) define la representación interna de una colección de datos en la RAM. La forma en que una estructura gestiona las direcciones de memoria determina sus compromisos (*trade-offs*) de rendimiento en tiempo y espacio:
+
+#### A. Memoria Contigua y Acceso Aleatorio (Arreglos)
+
+Los arreglos asignan un bloque de **memoria contigua** (celdas físicamente adyacentes). Gracias a esto, la secuencia lógica de los elementos coincide con su secuencia física en la RAM. Esto permite el **acceso aleatorio** en tiempo constante $O(1)$ mediante una fórmula aritmética simple:
+
+$$
+\text{Dirección}(i) = \text{Dirección Base} + (\text{Desplazamiento})
+$$
+
+$$
+\text{Dirección}(i) = B + (i \times C)
+$$
+
+* $\text{Dirección}(i)$: Es la dirección física en RAM del elemento ubicado en el índice $i$.
+
+* $B$ (**Dirección Base**): Es la dirección de memoria de la primera celda del arreglo (índice $0$).
+
+* $i$ (**Índice**): Es la posición lógica del elemento que deseamos consultar (ej. $0, 1, 2, \dots, n-1$).
+
+* $C$: Es una constante que representa el número de celdas de memoria que ocupa cada elemento del arreglo. (En Python, donde el arreglo almacena referencias a objetos, $C$ es siempre $1$ celda lógica por posición).
+
+
+**Implicación:** Al no tener que recorrer las celdas anteriores para encontrar un elemento, el tiempo de acceso es idéntico sin importar si el arreglo tiene 10 o 10 millones de datos. Su desventaja es que su tamaño físico es rígido; redimensionarlo requiere crear un nuevo bloque contiguo y copiar todos los datos existentes.
+
+#### B. Memoria No Contigua y Punteros/Referencias (Estructuras Enlazadas)
+
+Las estructuras enlazadas (como las listas simplemente enlazadas) desacoplan la secuencia lógica de la posición física en la RAM mediante el uso de **memoria no contigua**. La unidad básica es el **nodo**, que almacena dos componentes:
+
+1. El **dato** o valor.
+
+
+2. Una **referencia o puntero** (en lenguajes como C++ se llaman *punteros*; en Python son *referencias a objetos*) que guarda la dirección de memoria del siguiente nodo en la secuencia.
+
+
+
+* En el entorno de ejecución de Python (**PVM** - *Python Virtual Machine*), todos los objetos (incluidos los nodos) se alojan dinámicamente en una región de memoria no contigua llamada el **heap de objetos** (*object heap*).
+
+
+* El último nodo apunta a un valor vacío (`None` en Python, `null` en otros lenguajes) para indicar el final.
+
+
+
+**Implicación:** No se desperdicia memoria preasignando espacio, y las inserciones o eliminaciones al inicio o una vez encontrada la posición son en tiempo constante $O(1)$ sin desplazar otros datos. Sin embargo, el acceso a una posición arbitraria $i$ requiere recorrer los enlaces desde el inicio, lo que toma tiempo lineal $O(n)$.
+
+#### C. Transformación Clave a Dirección (Tablas Hash)
+
+Una tercera forma de relacionar datos y direcciones son las **tablas hash**, que utilizan una función matemática (*hashing*) para transformar una clave directamente en un índice (una dirección relativa) dentro de un arreglo subyacente. Esto permite inserciones, búsquedas y eliminaciones en tiempo constante $O(1)$ en el caso promedio.
+
+
+
+### Comparativa de Rendimiento y Memoria
+
+| Característica | Arreglo (Memoria Contigua) | Lista Enlazada (Memoria No Contigua) |
+| --- | --- | --- |
+| **Ubicación en RAM** | Celdas físicamente adyacentes
+
+ | Celdas dispersas en el *object heap*
+
+ |
+| **Acceso por índice ($i$)** | $O(1)$ (Cálculo aritmético directo)
+
+ | $O(n)$ (Recorrido secuencial de referencias)
+
+ |
+| **Inserción / Eliminación al inicio** | $O(n)$ (Requiere desplazar elementos)
+
+ | $O(1)$ (Solo se reasignan referencias)
+
+ |
+| **Redimensionamiento** | Costoso en tiempo y memoria ($O(n)$)
+
+ | Constante ($O(1)$) por cada nodo
+
+ |
+| **Costo extra de memoria** | Nulo (solo almacena los datos)
+
+ | Alto (requiere memoria adicional para los enlaces/referencias)
+
+ |
+
+
+
+### Ejemplo en Python
+
+En Python podemos inspeccionar las direcciones de memoria reales (identificadores únicos en el *heap* de la PVM) usando la función integrada `id()`. El siguiente script compara una lista de Python (que internamente usa un arreglo contiguo de referencias) frente a una lista simplemente enlazada construida con nodos, y genera un gráfico visual utilizando `matplotlib`.
+
+<details>
+<summary>🖥️ Direcciones de memoria</summary>
+
+```python showLineNumbers
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+
+# 1. Definición de la estructura de Nodo para la Lista Enlazada
+class Nodo:
+    def __init__(self, dato, siguiente=None):
+        self.dato = dato
+        self.siguiente = siguiente
+
+# Creamos los datos
+valores = [10, 20, 30, 40]
+
+# --- Estructura A: Lista de Python (Arreglo dinámico de referencias) ---
+arreglo = list(valores)
+# Obtenemos las direcciones de memoria de los objetos que guarda el arreglo
+dir_arreglo = [hex(id(x))[-4:] for x in arreglo] # Últimos 4 dígitos hexadecimales para legibilidad
+
+# --- Estructura B: Lista Enlazada (Nodos no contiguos en el heap) ---
+nodo4 = Nodo(40)
+nodo3 = Nodo(30, nodo4)
+nodo2 = Nodo(20, nodo3)
+cabeza = Nodo(10, nodo2)
+
+nodos = []
+actual = cabeza
+while actual is not None:
+    sig_dir = hex(id(actual.siguiente))[-4:] if actual.siguiente else "None"
+    nodos.append((actual.dato, hex(id(actual))[-4:], sig_dir))
+    actual = actual.siguiente
+
+# 2. Visualización gráfica en fondo blanco
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 6), facecolor='white')
+fig.suptitle('Representación en Memoria RAM: Arreglo vs. Lista Enlazada', fontsize=14, fontweight='bold')
+
+# Gráfico 1: Arreglo (Memoria Contigua)
+ax1.set_title('1. Arreglo (Bloque de memoria contigua - Acceso O(1))', fontsize=11, loc='left')
+ax1.set_xlim(0, 10)
+ax1.set_ylim(0, 2.5)
+ax1.axis('off')
+
+x_start = 1.0
+box_w, box_h = 1.8, 1.0
+for i, val in enumerate(arreglo):
+    x = x_start + i * box_w
+    # Celdas pegadas una al lado de la otra (contiguas)
+    rect = patches.Rectangle((x, 0.7), box_w, box_h, linewidth=2, edgecolor='#2c3e50', facecolor='#d6eaf8')
+    ax1.add_patch(rect)
+    ax1.text(x + box_w/2, 1.2, f'Valor: {val}', ha='center', va='center', fontsize=10, fontweight='bold')
+    ax1.text(x + box_w/2, 1.9, f'Índice [{i}]', ha='center', va='center', fontsize=9, color='#1a5276')
+    ax1.text(x + box_w/2, 0.45, f'Dir: ...{dir_arreglo[i]}', ha='center', va='center', fontsize=8, color='#566573')
+
+# Gráfico 2: Lista Enlazada (Memoria No Contigua)
+ax2.set_title('2. Lista Enlazada (Nodos dispersos en el Heap - Acceso O(n))', fontsize=11, loc='left')
+ax2.set_xlim(0, 10)
+ax2.set_ylim(0, 2.5)
+ax2.axis('off')
+
+x_positions = [0.5, 3.0, 5.5, 8.0]
+node_w = 1.6
+for i, (dato, mi_dir, sig_dir) in enumerate(nodos):
+    x = x_positions[i]
+    # Caja de dato
+    rect_data = patches.Rectangle((x, 0.7), node_w*0.55, box_h, linewidth=1.8, edgecolor='#1e8449', facecolor='#d4efdf')
+    # Caja de puntero/referencia
+    rect_next = patches.Rectangle((x + node_w*0.55, 0.7), node_w*0.45, box_h, linewidth=1.8, edgecolor='#1e8449', facecolor='#a9dfbf')
+    ax2.add_patch(rect_data)
+    ax2.add_patch(rect_next)
+    
+    ax2.text(x + node_w*0.275, 1.2, f'{dato}', ha='center', va='center', fontsize=10, fontweight='bold')
+    ax2.text(x + node_w*0.775, 1.2, f'{sig_dir}', ha='center', va='center', fontsize=7, color='#145a32')
+    ax2.text(x + node_w/2, 0.45, f'Dir Nodo: ...{mi_dir}', ha='center', va='center', fontsize=8, color='#566573')
+    
+    # Flecha hacia el siguiente nodo (simulando el salto en memoria)
+    if i < len(nodos) - 1:
+        ax2.annotate('', xy=(x_positions[i+1], 1.2), xytext=(x + node_w, 1.2),
+                     arrowprops=dict(arrowstyle='->', lw=1.8, color='#1e8449'))
+
+plt.tight_layout()
+plt.show()
+```
+</details>
+
+![](img/estructura_datos.png)
+
+
+### ¿Qué demuestra este código?
+
+1. En el primer gráfico (**Arreglo**), los elementos están conceptualmente adyacentes. El índice `[i]` permite calcular la posición al instante.
+
+2. En el segundo gráfico (**Lista Enlazada**), cada `Nodo` es un objeto independiente alojado en una dirección distinta del *heap* (`id(actual)`), pero se mantienen unidos gracias a que cada uno almacena la dirección de memoria del siguiente (`actual.siguiente`).
+
+
+
+## **Estructuras de datos**
 
 Las **estructuras de datos** son formas específicas de organizar, almacenar y relacionar conjuntos de datos en la memoria del computador para poder acceder a ellos, modificarlos y procesarlos de manera eficiente. 
 
