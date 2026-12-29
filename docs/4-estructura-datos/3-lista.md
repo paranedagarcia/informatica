@@ -6,4 +6,10 @@ description: "Lista en estructura de datos"
 ---
 import YouTubeVideo from '@site/src/components/YouTubeVideo';
 
+## **Listas**
+
 ## **Lista enlazada**
+
+## **Lista doblemente enlazada**
+
+## **Lista circular**

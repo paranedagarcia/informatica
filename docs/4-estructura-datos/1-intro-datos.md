@@ -433,9 +433,9 @@ while tareas:
 * **Costo total:** Tanto insertar (`heappush`) como extraer el mínimo (`heappop`) tienen complejidad **$O(\log n)$**.
 * **Impacto en algoritmos reales:** En el algoritmo de **Dijkstra** para caminos mínimos en grafos, reemplazar la búsqueda lineal del siguiente vértice por una cola de prioridad (`heapq`) reduce la complejidad total de **$O(|V|^2)$** a **$O(|V| \log |V|)$**. Si además solo necesitas los $k$ menores elementos de un flujo de datos, `heapq.nsmallest(k, iterable)` evita ordenar la colección completa.
 
----
 
-### **Resumen Comparativo**
+
+### Resumen Comparativo
 
 | Operación / Problema | Con `list` | Con `dict` / `set` | Con `heapq` |
 | :--- | :---: | :---: | :---: |
